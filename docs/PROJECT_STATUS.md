@@ -1,3 +1,14 @@
+## Vérification additionnelle — 6 décembre 2026, 10 h 40 HNE
+
+**Évolution LIVE livrée :** comparateur bilingue d'au plus **trois offres réellement importées** dans Explorer, sélection et retrait accessibles depuis les fiches de liste, comparaison côté navigateur des noms, catégories, descriptions et prix publiés, liens sortants vers l'origine officielle uniquement. Aucune comparaison de notes, durée, calendrier, conditions d'annulation ou réservation n'est affichée si l'information n'existe pas. Le comparateur demeure caché tant que `site/catalog.json` ne contient aucune offre.
+
+**Commits :** `52e3b7d93b108a27cf5431f1005a587eec986142`, correctif final des descriptions et liens sortants `857f8210a54ea54464e1d5fea62b995acfadacbd`. CI [47668073872](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47668073872) **SUCCESS**, `validate` et `smoke` sur les 17 fichiers HTTPS exacts. **Aucune vente ou réservation réelle effectuée** ; aucune donnée fictive publiée.
+
+**État officiel du domaine (dernier audit read-only du 6 décembre à 10 h 35 HNE) :** [run 47606620907 tentative 2](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620907/attempts/2) **FAILURE** : `client hold` CIRA, `ENOTFOUND` sur apex et www ; source WooCommerce injoignable. L'avis MochaHost du 14 novembre donne date expirée `03/11/2026` avec auto-renouvellement `N`. Les factures et la réactivation nécessitent un constat propriétaire et **son oui pour chaque achat/contact**.
+
+**Preuves et comparaison :** [benchmark GetYourGuide](COMPETITOR_GETYOURGUIDE_2026-12-06.md), [issue P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4), note Drive du 6 décembre « LOCACTIF — Finalisation LIVE, concurrence et blocages » dans `00 — Opérations TAKATAK`. En dépit des améliorations, **statut métier : NON 100 %** sans WordPress, vraies offres, TAKATAK Auth, disponibilité/commandes/paiements et remise en service du domaine.
+
+---
 # MISE À JOUR FINALISATION — 6 décembre 2026
 
 **Ordre propriétaire « MODE FINALISATION » lu.** Tous les changements qui peuvent fonctionner sans les accès du registraire, les sauvegardes WordPress, un contrat central TAKATAK Auth et des règles métier réelles doivent être livrés sur la vitrine LIVE. Le mot « 100 % » est réservé à une mise en service transactionnelle prouvée ; il n'est **pas** atteint aujourd'hui.

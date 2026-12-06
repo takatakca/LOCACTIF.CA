@@ -1,3 +1,9 @@
+# Mise à jour de la comparaison — 6 décembre, 10 h 40 HNE
+
+LOCACTIF propose désormais un **comparateur sans compte et sans données inventées**, limité à trois expériences existant dans le catalogue validé : nom, catégorie, description, prix réel, lien source original. Cette fonction améliore la comparaison de choix sans prétendre égaler la réservation native, les avis ou la disponibilité de GetYourGuide. Composants : `site/explore.js`, `site/explore.html`, `site/explore.css`, `site/catalog-utils.mjs`. Commit source `857f8210a54ea54464e1d5fea62b995acfadacbd`, [CI + smoke LIVE 47668073872](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47668073872) SUCCESS.
+
+---
+
 # LOCACTIF — analyse d'un seul concurrent : GetYourGuide
 **Date de vérification :** 6 décembre 2026 (Québec). **Source :** site officiel https://www.getyourguide.com/fr-fr/ et https://www.getyourguide.com/en-gb/ (pages consultées le 6 décembre), pas de données commerciales copiées.
 
