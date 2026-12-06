@@ -53,10 +53,11 @@ export function filterCatalog(items, {search = "", category = "", favorites = []
 
 
 // Preserve discovery filters when opening a card and returning to results.
-export function experienceHref(id, search = "", category = "") {
+export function experienceHref(id, search = "", category = "", sort = "source") {
   const params = new URLSearchParams({id:String(id)});
   if (String(search).trim()) params.set("q",String(search).trim().slice(0,120));
   if (String(category).trim()) params.set("category",String(category).trim().slice(0,50));
+  if (normalizeSort(sort) !== "source") params.set("sort",normalizeSort(sort));
   return "./experience.html?" + params.toString();
 }
 
@@ -64,8 +65,35 @@ export function explorerReturnHref(params) {
   const safe = new URLSearchParams();
   const q = params.get("q");
   const category = params.get("category");
+  const sort = normalizeSort(params.get("sort"));
+  if (sort !== "source") safe.set("sort",sort);
   if (q?.trim()) safe.set("q",q.trim().slice(0,120));
   if (category?.trim()) safe.set("category",category.trim().slice(0,50));
   const query=safe.toString();
   return "./explore.html" + (query ? "?" + query : "");
+}
+
+export function normalizeSort(value) {
+  return ["source","name","price-asc","price-desc"].includes(value) ? value : "source";
+}
+
+// Only compare prices within one currency. Prices from distinct currencies
+// cannot be ranked as monetary equivalents without a verified FX provider.
+export function sortCatalog(items, requestedSort="source", locale="fr") {
+  const mode=normalizeSort(requestedSort);
+  const copy=[...items];
+  if (mode==="source") return copy;
+  const collator=new Intl.Collator(locale==="en"?"en-CA":"fr-CA",{sensitivity:"base",numeric:true});
+  const byName=(a,b)=>collator.compare(a.name,b.name);
+  if (mode==="name") return copy.sort(byName);
+  const isPriced=item=>typeof item.price==="number" && Number.isFinite(item.price)
+    && item.price>=0 && typeof item.currency==="string" && /^[A-Z]{3}$/.test(item.currency);
+  const direction=mode==="price-asc"?1:-1;
+  return copy.sort((a,b)=>{
+    const pricedA=isPriced(a),pricedB=isPriced(b);
+    if (pricedA!==pricedB) return pricedA ? -1 : 1;
+    if (!pricedA) return byName(a,b);
+    if (a.currency!==b.currency) return collator.compare(a.currency,b.currency);
+    return direction*(a.price-b.price) || byName(a,b);
+  });
 }

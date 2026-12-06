@@ -1,4 +1,4 @@
-import { filterCatalog, safeBookingUrl, experienceHref } from "./catalog-utils.mjs";
+import { filterCatalog, sortCatalog, normalizeSort, safeBookingUrl, experienceHref } from "./catalog-utils.mjs";
 import { validateCatalog } from "./catalog-schema.mjs";
 
 const $ = (selector) => document.querySelector(selector);
@@ -8,20 +8,20 @@ const words = {
     skip:"Aller au contenu",home:"Accueil",explore:"Explorer",eyebrow:"La découverte commence ici",
     searchLabel:"Rechercher une expérience",searchButton:"Rechercher ↗",searchPlaceholder:"Activité, mot-clé, lieu...",
     catalogKicker:"La sélection",results:"Toutes les expériences",all:"Tout voir",favorites:"Mes favoris",
-    categoryLabel:"Catégorie",allCategories:"Toutes les catégories",clear:"Effacer les filtres",disclaimer:"Les réservations et les paiements ne sont pas effectués sur cette page. Les offres publiées renvoient vers leur système de réservation officiel. Les favoris sont conservés uniquement sur cet appareil.",
+    categoryLabel:"Catégorie",allCategories:"Toutes les catégories",sortLabel:"Trier par",sortSource:"Ordre du catalogue",sortName:"Nom A–Z",sortPriceAsc:"Prix croissant",sortPriceDesc:"Prix décroissant",mixedCurrencies:"Les prix sont regroupés par devise ; aucune conversion n’est effectuée.",clear:"Effacer les filtres",disclaimer:"Les réservations et les paiements ne sont pas effectués sur cette page. Les offres publiées renvoient vers leur système de réservation officiel. Les favoris sont conservés uniquement sur cet appareil.",
     footer:"Découvrir, à son rythme.",count:(n)=>`${n} expérience${n === 1 ? "" : "s"}`,
     emptyTitle:"Le catalogue se prépare.",emptyDescription:"Aucune expérience vérifiée n'a encore été importée. Revenez consulter cette page après la publication des offres.",
     noMatchTitle:"Aucun résultat",noMatchDescription:"Essayez d'autres mots-clés ou effacez vos filtres.",
     noFavoriteTitle:"Aucun favori",noFavoriteDescription:"Enregistrez des expériences sur cet appareil pour les retrouver ici.",
     errorTitle:"Catalogue indisponible",errorDescription:"Nous ne pouvons pas charger les expériences actuellement. Veuillez réessayer plus tard.",
-    priceUnknown:"Voir le tarif",reserve:"Voir l'offre ↗",save:"Ajouter aux favoris",unsave:"Retirer des favoris",categoryFallback:"Expérience"
+    priceUnknown:"Voir le tarif",lastSync:"Dernier import du catalogue",reserve:"Voir l'offre ↗",save:"Ajouter aux favoris",unsave:"Retirer des favoris",categoryFallback:"Expérience"
   },
   en: {
     title:"Discover what moves you.",description:"Activities, experiences, workshops and local discoveries. Offers appear only when published by a verified source.",
     skip:"Skip to content",home:"Home",explore:"Explore",eyebrow:"Discovery starts here",
     searchLabel:"Search for an experience",searchButton:"Search ↗",searchPlaceholder:"Activity, keyword, location...",
     catalogKicker:"The selection",results:"All experiences",all:"Browse all",favorites:"My favorites",
-    categoryLabel:"Category",allCategories:"All categories",clear:"Clear filters",disclaimer:"Bookings and payments are not made on this page. Published offers link to their official booking system. Favorites are stored only on this device.",
+    categoryLabel:"Category",allCategories:"All categories",sortLabel:"Sort by",sortSource:"Catalog order",sortName:"Name A–Z",sortPriceAsc:"Price: low to high",sortPriceDesc:"Price: high to low",mixedCurrencies:"Prices are grouped by currency; no conversion is performed.",clear:"Clear filters",disclaimer:"Bookings and payments are not made on this page. Published offers link to their official booking system. Favorites are stored only on this device.",
     footer:"Discover at your own pace.",count:(n)=>`${n} experience${n === 1 ? "" : "s"}`,
     emptyTitle:"The catalog is being prepared.",emptyDescription:"No verified experiences have been imported yet. Please check back once offers are published.",
     noMatchTitle:"No results",noMatchDescription:"Try other search terms or clear your filters.",
@@ -40,6 +40,7 @@ let importedAt = null;
 let error = false;
 let view = "all";
 let category = params.get("category") || "";
+let sort = normalizeSort(params.get("sort"));
 let favorites = [];
 try {
   const saved = JSON.parse(localStorage.getItem("locactif.favorites") || "[]");
@@ -78,6 +79,8 @@ function refreshUrl() {
   else next.searchParams.delete("q");
   if (category) next.searchParams.set("category", category);
   else next.searchParams.delete("category");
+  if (sort !== "source") next.searchParams.set("sort",sort);
+  else next.searchParams.delete("sort");
   window.history.replaceState(null, "", next);
 }
 function textEl(tag, cls, content) {
@@ -96,7 +99,7 @@ function card(item) {
   body.append(textEl("span", "experience-type", item.categories[0] || w.categoryFallback));
   const heading = textEl("h3", "", "");
   const detailLink = textEl("a", "", item.name);
-  detailLink.href = experienceHref(item.id, searchInput.value, category);
+  detailLink.href = experienceHref(item.id, searchInput.value, category, sort);
   heading.append(detailLink);
   body.append(heading);
   body.append(textEl("p", "", item.description || ""));
@@ -139,8 +142,14 @@ function render() {
     const option = textEl("option", "", value); option.value = value; select.append(option);
   }
   select.value = category;
+  $("[data-sort]").value = sort;
   document.querySelectorAll("[data-view]").forEach((node) => node.setAttribute("aria-pressed", String(node.dataset.view === view)));
-  const matches = filterCatalog(valid,{search:searchInput.value,category,favorites,onlyFavorites:view === "favorites"});
+  const filtered = filterCatalog(valid,{search:searchInput.value,category,favorites,onlyFavorites:view === "favorites"});
+  const matches = sortCatalog(filtered,sort,locale);
+  const currencies = new Set(filtered.filter(x=>x.price !== null && x.currency).map(x=>x.currency));
+  const sortNote = $("[data-sort-note]");
+  sortNote.hidden = !(sort.startsWith("price-") && currencies.size > 1);
+  sortNote.textContent = sortNote.hidden ? "" : w.mixedCurrencies;
   const results = $("[data-results]");
   results.replaceChildren(...matches.map(card));
   $("[data-count]").textContent = w.count(matches.length);
@@ -154,7 +163,8 @@ function render() {
 }
 $("[data-search-form]").addEventListener("submit",(event) => {event.preventDefault();refreshUrl();render();});
 $("[data-category]").addEventListener("change",(event) => {category=event.target.value;refreshUrl();render();});
-$("[data-clear]").addEventListener("click",()=> {searchInput.value="";category="";view="all";refreshUrl();render();});
+$("[data-sort]").addEventListener("change",(event)=>{sort=normalizeSort(event.target.value);refreshUrl();render();});
+$("[data-clear]").addEventListener("click",()=> {searchInput.value="";category="";sort="source";view="all";refreshUrl();render();});
 document.querySelectorAll("[data-view]").forEach((node) => node.addEventListener("click",()=>{view=node.dataset.view;render();}));
 document.querySelectorAll("[data-lang]").forEach((node) => node.addEventListener("click",()=>setLocale(node.dataset.lang)));
 $("[data-year]").textContent = String(new Date().getFullYear());

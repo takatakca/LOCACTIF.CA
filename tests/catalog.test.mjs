@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { filterCatalog, normalizeProduct, safeBookingUrl, experienceHref, explorerReturnHref } from "../site/catalog-utils.mjs";
+import { filterCatalog, normalizeProduct, safeBookingUrl, experienceHref, explorerReturnHref, sortCatalog, normalizeSort } from "../site/catalog-utils.mjs";
 
 test("accepts only HTTPS booking links from a configured trusted origin", () => {
   assert.equal(safeBookingUrl("https://locactif.ca/book/1", ["https://locactif.ca"]), "https://locactif.ca/book/1");
@@ -83,4 +83,34 @@ test("deep-linked category survives to detail view and back without unsafe param
   assert.equal(noExtra,"./explore.html");
   const explorer=readFileSync(new URL("../site/explore.js",import.meta.url),"utf8");
   assert.match(explorer,/category && valid\.length && !categories\.includes\(category\)/);
+});
+
+test("pricing sort never treats different currencies as equivalent",()=>{
+  const rows=[
+    {id:"1",name:"Zulu",price:90,currency:"CAD"},
+    {id:"2",name:"Albert",price:10,currency:"USD"},
+    {id:"3",name:"Béatrice",price:null,currency:null},
+    {id:"4",name:"Étape",price:12,currency:"CAD"},
+    {id:"5",name:"Amsterdam",price:10,currency:"CAD"}
+  ];
+  assert.deepEqual(sortCatalog(rows,"name","fr").map(x=>x.id),["2","5","3","4","1"]);
+  assert.deepEqual(sortCatalog(rows,"price-asc").map(x=>x.id),["5","4","1","2","3"]);
+  assert.deepEqual(sortCatalog(rows,"price-desc").map(x=>x.id),["1","4","5","2","3"]);
+  assert.deepEqual(sortCatalog(rows,"source"),rows);
+  assert.deepEqual(rows.map(x=>x.id),["1","2","3","4","5"],"must not mutate original catalog");
+  assert.equal(normalizeSort("untrusted"),"source");
+});
+
+test("sorting is preserved through a detail view and only allowlisted in return URL",()=>{
+  const href=experienceHref("27","visite","Atelier","price-asc");
+  const url=new URL(href,"https://locactif-ca.vercel.app/");
+  assert.equal(url.searchParams.get("sort"),"price-asc");
+  const back=explorerReturnHref(url.searchParams);
+  assert.equal(new URL(back,"https://locactif-ca.vercel.app/").searchParams.get("sort"),"price-asc");
+  assert.equal(explorerReturnHref(new URLSearchParams("sort=javascript:alert(1)")),"./explore.html");
+  const html=readFileSync(new URL("../site/explore.html",import.meta.url),"utf8");
+  const js=readFileSync(new URL("../site/explore.js",import.meta.url),"utf8");
+  assert.match(html,/data-sort/);
+  assert.match(html,/data-sort-note/);
+  assert.match(js,/lastSync:"Dernier import du catalogue"/);
 });

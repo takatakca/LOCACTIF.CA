@@ -12,6 +12,8 @@ if (unexpectedFlags.length) {
 } else {
   try {
     const origin = process.env.LOCACTIF_WP_STORE_BASE_URL;
+    // Fail closed before making network requests when publishing without approved categories.
+    const approvedCategories = inspect ? null : parseCategoryIds(process.env.LOCACTIF_CATEGORY_IDS);
     const inventory = await getStoreInventory({origin, fetchImpl: fetch});
     console.log("WooCommerce source:", inventory.trustedOrigin);
     console.log("Published public products available in Store API:", inventory.entries.length);
@@ -20,7 +22,6 @@ if (unexpectedFlags.length) {
     if (inspect) {
       console.log("READ-ONLY inspection complete. No catalogue file changed.");
     } else {
-      const approvedCategories = parseCategoryIds(process.env.LOCACTIF_CATEGORY_IDS);
       const {catalog, stats} = buildCatalog(inventory, {approvedCategories});
       const file = resolve("site/catalog.json");
       // A tracked, valid catalogue must exist: do not silently reset one if deleted.
