@@ -1,3 +1,7 @@
+
+## Reprise prioritaire — 5 décembre 2026
+Lire d'abord [l'issue P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4) et `docs/AGENT_HANDOFF.md`. Le registre CIRA annonce `client hold` et les deux noms `locactif.ca` ne résolvent pas ; les anciens 403/404 Apache datent d'octobre et ne représentent plus le dernier état. **Aucun changement Git, DNS ou Vercel ne réactive `client hold`**. Vérifier l'accès au registraire et préserver les WordPress/DB historiques. `site/catalog.json` demeure vide ; ne pas fabriquer d'offres.
+La CI vérifie désormais 17 fichiers publics par hash SHA-256 contre `main`. La connexion Vercel aux déploiements est à réautoriser (403 scope d'équipe) ; ne pas annoncer READY fournisseur sans nouvelle preuve.
 # AGENTS — LOCACTIF.CA
 
 ## Reprise obligatoire
