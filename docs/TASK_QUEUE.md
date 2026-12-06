@@ -1,3 +1,23 @@
+# FILE DE TÂCHES — MISE À JOUR FINALISATION — 6 décembre 2026
+
+**Ordre propriétaire « MODE FINALISATION » lu.** Tous les changements qui peuvent fonctionner sans les accès du registraire, les sauvegardes WordPress, un contrat central TAKATAK Auth et des règles métier réelles doivent être livrés sur la vitrine LIVE. Le mot « 100 % » est réservé à une mise en service transactionnelle prouvée ; il n'est **pas** atteint aujourd'hui.
+
+**Dernier code vérifié :** commit `d31bb5011e76272f631759b4041f7679ef39c4db` (après `3c98303`), CI GitHub [47667580543](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47667580543) **SUCCESS** (`validate` et `smoke` HTTPS : 17 fichiers du site Vercel égaux à leur source). Publication provider API Vercel encore **403**, aucune preuve READY fournisseur contemporaine. Domaine commercial toujours en `client hold` lors de [l'audit 47606620907](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620907) (non testé à nouveau dans cette note).
+
+**Concurrent direct unique analysé : GetYourGuide**, sources site officiel du 6 décembre. Voir [COMPETITOR_GETYOURGUIDE_2026-12-06.md](COMPETITOR_GETYOURGUIDE_2026-12-06.md). LOCACTIF a maintenant un tri bilingue par nom/prix publié, avec aucune comparaison trompeuse entre devises, retour fiche conservant le tri, et date d'import FR corrigée. Aucun inventaire fictif, prix/avis/annulation inventés ou plugin payant.
+
+**Nouvelle preuve fournisseur :** email MochaHost du **14 novembre 2026** concernant `locactif.ca` : « 10 Days Past Due Renewal Reminder 2026-11-03 », `Expiry Date 2026-11-03`, `Autorenew Enabled N`. Le relevé Google Drive datant du 3 novembre donne `14/12/2026`, mais ne prouve pas le renouvellement du domaine ; la situation actuelle d'une facture est inconnue. L'issue [P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4) est actualisée. **Sans un oui de Matt par item, aucun achat, contact externe ou transfert.**
+
+**Ce qui manque pour pouvoir déclarer 100 % :** levée du hold par le registraire, sauvegardes et commandes WordPress/WooCommerce retrouvées, catalogue réel, contrat OIDC TAKATAK product/tenant, disponibilités/réservations/commandes/paiements/annulations, outil opérateur, vérifications live transactionnelles. Ces points demeurent explicitement **BLOQUÉS/NON LIVRÉS**, pas « en cours de déploiement ».
+
+---
+
+
+| LOC-025 | FINI — tri par vrai prix/nom FR/EN, navigation et provenance | CI 47667580543 ; vrai catalogue absent |
+| LOC-026 | FINI — audit d'un concurrent direct GetYourGuide | Document `docs/COMPETITOR_GETYOURGUIDE_2026-12-06.md` |
+| LOC-027 | BLOQUÉ propriétaire/fournisseur — renouvellement domaine | Email MochaHost 14 novembre : expiré 3 novembre, auto-renew N ; hold CIRA actif au dernier audit |
+| LOC-028 | BLOQUÉ externe — réservations, paiements et back-office réels | Ne pas simuler ni annoncer disponibilité/transactions |
+
 # PRIORITÉS ACTUELLES — 5 décembre 2026 (LIVE uniquement)
 
 | Tâche | État vérifié | Action suivante |
