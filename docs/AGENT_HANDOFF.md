@@ -1,3 +1,21 @@
+# Relève prioritaire — 5 décembre 2026
+
+**Dépôt :** `takatakca/LOCACTIF.CA`, publication `main`. **Dernier commit technique vérifié :** `b9ff53637e5a5d7426f3260432e71e84b34ea20c` ; GitHub CI `47593883643` SUCCESS (`validate` + smoke HTTP avec intégrité SHA-256 de 17 fichiers). Audit `47593883680` exécuté avec succès, **mais domaine en panne**.
+
+**Tâche terminée :** ajout de `scripts/live-integrity.mjs` et ses tests, `scripts/domain-rdap.mjs` et ses tests, surveillance GitHub hebdomadaire read-only dans `source-audit.yml`. Les 17 fichiers publics correspondent exactement au code checkout de la branche Git. Tous les produits restent absents du catalogue publié.
+
+**Incident P0 et tâche en cours :** [issue #4](https://github.com/takatakca/LOCACTIF.CA/issues/4). L'audit du 5 décembre (20 h 36 EST, [preuves](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47593883680)) montre `locactif.ca` et `www.locactif.ca` en `ENOTFOUND`. RDAP officiel CIRA renvoie `client hold`, `auto renew period`, expiration administrative `2027-11-03T23:44:59Z` et NS `ns1`–`ns4.mysecurecloudhost.com`. **Le client hold bloque la publication DNS au registre : intervention chez le registraire nécessaire.** L'état Apache 403/404 d'octobre ne décrit plus l'incident actuel. Date MochaHost relevée le 3 novembre : `14/12/2026` ; avis plus ancien `03/11/2026` : ne pas assimiler à la date CIRA ou à une preuve de paiement.
+
+**Déploiement :** https://locactif-ca.vercel.app répond en HTTPS, smoke + 17 empreintes SHA-256 réussis. Le connecteur Vercel `list_deployments` renvoie 403 d'autorisation pour `takatakcas-projects`. **READY fournisseur et SHA de déploiement via API non revérifiés dans cette session**. Accès Vercel à réautoriser dans le panneau, sans secrets transmis.
+
+**Accès requis :** compte du registraire autorisé pour résoudre `client hold`; ensuite accès en lecture aux chemins DocumentRoot, sauvegardes fichiers+DB et logs de l'ancien WordPress/WooCommerce; enfin contrat TAKATAK Auth discovery/JWKS/PKCE, audience LOCACTIF et entitlements/tenant côté serveur. Aucune modification de DNS, WooCommerce, paiement, données clients ni sauvegarde.
+
+**Fichiers modifiés :** `scripts/live-integrity.mjs`, `tests/live-integrity.test.mjs`, `scripts/smoke.mjs`, `scripts/domain-rdap.mjs`, `tests/domain-rdap.test.mjs`, `package.json`, `.github/workflows/source-audit.yml`, docs de relève et statuts.
+
+**Actions exactes à la reprise :** (1) vérifier SHA actuel `main`, dernière CI/smoke, puis lire issue #4 ; (2) faire lever `client hold` par le registraire après confirmation de la cause, et vérifier que DNS apex/www redevient accessible ; (3) retrouver l'ancien WordPress et ses commandes/sauvegardes avant tout changement d'hébergement ; (4) inspecter uniquement la Store API autorisée, importer catégories approuvées ; (5) relier TAKATAK Auth et construire réservations/paiements selon un contrat vérifié ; (6) ne déclarer 100 % que quand toutes les transactions réelles sont prouvées. Un workflow GitHub programmé n'est pas un redémarrage de l'agent ChatGPT.
+
+---
+
 # AGENT_HANDOFF — LOCACTIF.CA
 
 **Date :** 16 octobre 2026. **Dépôt :** `takatakca/LOCACTIF.CA`. **Branche de publication :** `main`.
