@@ -6,6 +6,8 @@ on:
       - scripts/source-audit.mjs
       - .github/workflows/source-audit.yml
   workflow_dispatch:
+  schedule:
+    - cron: '37 14 * * 1' # Weekly Monday: public-only diagnostics; no DNS or hosting writes
 
 permissions:
   contents: read
@@ -23,3 +25,5 @@ jobs:
           node-version: "22"
       - name: Inspect historical LOCACTIF public WordPress endpoints
         run: node scripts/source-audit.mjs
+      - name: Read official CIRA domain registration (public RDAP only)
+        run: node scripts/domain-rdap.mjs
