@@ -1,3 +1,11 @@
+# Mise à jour prioritaire : incident DNS au 5 décembre 2026
+
+Le diagnostic WordPress ci-dessous demeure une procédure **historique**, après rétablissement du DNS. L'audit récent [`47593883680`](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47593883680) montre que `locactif.ca` et `www.locactif.ca` ne résolvent plus (`ENOTFOUND`). CIRA signale `client hold` + `auto renew period`. La résolution de [l'issue P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4) au **registraire** précède maintenant tout diagnostic Apache et tout accès WooCommerce. L'expiration officielle affichée `2027-11-03T23:44:59Z` ne prouve pas le paiement. MochaHost affiche une autre échéance `14/12/2026` (vérifiée le 3 novembre) : faire confirmer ce que désignent les dates et la cause du `client hold`.
+
+**Préserver les fichiers et bases WordPress historiques, les abonnements et les commandes ; ne pas rediriger le domaine vers Vercel** avant leur inventaire.
+
+---
+
 # WORDPRESS_RECOVERY — Diagnostic du site historique locactif.ca
 
 Date : 16 octobre 2026. **Procédure non destructive**. Le nouveau front Vercel ne contient **aucune** réservation historique, commande ou compte WordPress. Ne jamais le substituer à l'ancien domaine sans inventaire.
