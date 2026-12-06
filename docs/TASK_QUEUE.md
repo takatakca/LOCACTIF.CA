@@ -1,3 +1,19 @@
+# Priorités actualisées — 5 décembre 2026
+
+| ID | État actuel | Prochaine action prouvable |
+|---|---|---|
+| LOC-022 / [P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4) | **BLOQUÉ REGISTRAIRE** | Lever `client hold`, retrouver DNS ; audit CIRA du 5 décembre : `ENOTFOUND`, `auto renew period` |
+| LOC-009 WordPress historique | **BLOQUÉ** | Après DNS rétabli : localiser DocumentRoot, sauvegardes et commandes WooCommerce/YITH |
+| LOC-015 Domaine, échéance | **À RÉCONCILIER** | MochaHost `14/12/2026`, avis ancien `03/11/2026`, RDAP expiration `03/11/2027` |
+| LOC-020 Intégrité publique | **TERMINÉ** | 17 empreintes SHA-256 site Git/HTTPS identiques, CI `47593883643` SUCCESS |
+| LOC-021 Registre CIRA | **TERMINÉ (SONDE)** | Nouveau module RDAP read-only, audit programmé lundi 14:37 UTC, issue P0 créée |
+| LOC-010 TAKATAK Auth | **BLOQUÉ CONTRAT OIDC** | Vérifier discovery/JWKS/PKCE/tenant et audience LOCACTIF avant sessions |
+| LOC-008 / LOC-011 Réservations / paiements / admin | **NON TERMINÉ** | Exiger données source, règles métier et contrôles transactionnels réels |
+
+Le registre `client hold` empêchant la résolution DNS est l'intervention prioritaire. Le socle Vercel indépendant reste `noindex` ; aucun changement DNS, paiement ou import fictif n'est autorisé. La réussite d'un audit GitHub signifie que la sonde a fonctionné, **pas** que le WordPress fonctionne.
+
+---
+
 # TASK_QUEUE — LOCACTIF.CA
 
 État du 2026-10-15 fondé sur Actions GitHub, déploiements Vercel et GET réels.
