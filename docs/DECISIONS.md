@@ -55,3 +55,10 @@ La politique définitive ajoute `Content-Security-Policy` incluant `frame-ancest
 
 ## D-018 — Smoke des dépendances JavaScript réellement livrées
 **2026-10-16.** Le job HTTPS public vérifie aussi les modules `catalog-schema.mjs`, `catalog-utils.mjs` et `translations.mjs`, ainsi que favicon et styles des pages d'erreur : la simple présence des pages HTML n'est pas une preuve que le navigateur peut charger les imports.
+
+## D-019 — Intégrité des fichiers publics
+**2026-12-05.** `scripts/live-integrity.mjs` compare en SHA-256 17 fichiers statiques Vercel avec le checkout Git courant. Les jobs CI `47593739265` et `47593883643` ont réussi. Ceci établit la correspondance du **contenu** sans confirmer à lui seul l'état fournisseur READY (connecteur Vercel 403 d'autorisation).
+## D-020 — Réactivation registraire avant restauration WordPress
+**2026-12-05.** L'audit CIRA [`47593883680`](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47593883680) révèle `client hold` et `auto renew period` pour `locactif.ca`, expiration du registre `2027-11-03T23:44:59Z` et DNS `ENOTFOUND`. Les anciens 403/404 Apache ne suffisent plus pour décrire l'état actuel. La levée du blocage par le registraire est prioritaire, issue [#4](https://github.com/takatakca/LOCACTIF.CA/issues/4). Ni la date du registre ni celle du relevé MochaHost `14/12/2026` ne prouvent un renouvellement payé.
+## D-021 — Audit hebdomadaire public, sans intervention fournisseur
+`.github/workflows/source-audit.yml` est programmé le lundi à 14:37 UTC, avec lecture seule des enregistrements DNS, HTTP historiques et RDAP officiel CIRA. Aucun secret, paiement, modification DNS ou relance d'agent ChatGPT n'est impliqué.
