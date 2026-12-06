@@ -97,3 +97,11 @@ export function sortCatalog(items, requestedSort="source", locale="fr") {
     return direction*(a.price-b.price) || byName(a,b);
   });
 }
+
+export function toggleComparison(selected,id,maximum=3) {
+  const safe=Array.isArray(selected) ? selected.filter(x=>typeof x==="string") : [];
+  if (typeof id!=="string" || !/^[1-9][0-9]{0,15}$/.test(id)) return safe.slice(0,maximum);
+  if (safe.includes(id)) return safe.filter(x=>x!==id);
+  if (!Number.isSafeInteger(maximum) || maximum<1 || maximum>3 || safe.length>=maximum) return safe.slice(0,3);
+  return [...safe,id];
+}

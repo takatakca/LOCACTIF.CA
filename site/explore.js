@@ -1,4 +1,4 @@
-import { filterCatalog, sortCatalog, normalizeSort, safeBookingUrl, experienceHref } from "./catalog-utils.mjs";
+import { filterCatalog, sortCatalog, normalizeSort, toggleComparison, safeBookingUrl, experienceHref } from "./catalog-utils.mjs";
 import { validateCatalog } from "./catalog-schema.mjs";
 
 const $ = (selector) => document.querySelector(selector);
@@ -14,6 +14,7 @@ const words = {
     noMatchTitle:"Aucun résultat",noMatchDescription:"Essayez d'autres mots-clés ou effacez vos filtres.",
     noFavoriteTitle:"Aucun favori",noFavoriteDescription:"Enregistrez des expériences sur cet appareil pour les retrouver ici.",
     errorTitle:"Catalogue indisponible",errorDescription:"Nous ne pouvons pas charger les expériences actuellement. Veuillez réessayer plus tard.",
+    compareKicker:"Sélection enregistrée",compareHeading:"Comparer les expériences",compareCount:n=>n+" / 3 expériences",clearComparison:"Vider la comparaison",compareDisclaimer:"Comparez uniquement les renseignements publiés. Les prix, conditions et disponibilités doivent être confirmés sur la source originale.",addCompare:"Comparer",removeCompare:"Retirer de la comparaison",compareFull:"Maximum de trois expériences à comparer.",
     priceUnknown:"Voir le tarif",lastSync:"Dernier import du catalogue",reserve:"Voir l'offre ↗",save:"Ajouter aux favoris",unsave:"Retirer des favoris",categoryFallback:"Expérience"
   },
   en: {
@@ -27,6 +28,7 @@ const words = {
     noMatchTitle:"No results",noMatchDescription:"Try other search terms or clear your filters.",
     noFavoriteTitle:"No favorites yet",noFavoriteDescription:"Save experiences on this device to find them here.",
     errorTitle:"Catalog unavailable",errorDescription:"We cannot load experiences right now. Please try again later.",
+    compareKicker:"Saved selection",compareHeading:"Compare experiences",compareCount:n=>n+" / 3 experiences",clearComparison:"Clear comparison",compareDisclaimer:"Only published information is compared. Confirm prices, policies and availability on the original source.",addCompare:"Compare",removeCompare:"Remove from comparison",compareFull:"You can compare up to three experiences.",
     priceUnknown:"See pricing",lastSync:"Last catalog import",reserve:"View offer ↗",save:"Save to favorites",unsave:"Remove from favorites",categoryFallback:"Experience"
   }
 };
@@ -42,6 +44,7 @@ let view = "all";
 let category = params.get("category") || "";
 let sort = normalizeSort(params.get("sort"));
 let favorites = [];
+let comparison = [];
 try {
   const saved = JSON.parse(localStorage.getItem("locactif.favorites") || "[]");
   if (Array.isArray(saved)) favorites = saved.filter((v) => typeof v === "string").slice(0, 500);
@@ -127,8 +130,47 @@ function card(item) {
   actions.append(link);
   bottom.append(actions);
   body.append(bottom);
+  const selected = comparison.includes(item.id);
+  const compareButton = textEl("button","compare-button",selected ? w.removeCompare : w.addCompare);
+  compareButton.type="button";
+  compareButton.setAttribute("aria-pressed",String(selected));
+  compareButton.disabled=!selected && comparison.length>=3;
+  compareButton.title=compareButton.disabled ? w.compareFull : "";
+  compareButton.addEventListener("click",()=>{
+    comparison=toggleComparison(comparison,item.id);
+    render();
+  });
+  body.append(compareButton);
   article.append(body);
   return article;
+}
+function renderComparison(valid) {
+  const w=words[locale];
+  const available=new Map(valid.map(item=>[item.id,item]));
+  const selected=comparison.map(id=>available.get(id)).filter(Boolean);
+  comparison=selected.map(item=>item.id);
+  const panel=$("[data-compare-panel]");
+  panel.hidden=selected.length===0;
+  $("[data-compare-count]").textContent=w.compareCount(selected.length);
+  const nodes=selected.map(item=>{
+    const article=textEl("article","compare-item","");
+    article.append(textEl("h3","",item.name));
+    article.append(textEl("p","compare-categories",item.categories.join(" · ") || w.categoryFallback));
+    let price=w.priceUnknown;
+    if (typeof item.price==="number" && item.currency) {
+      try {price=new Intl.NumberFormat(locale==="fr"?"fr-CA":"en-CA",{style:"currency",currency:item.currency}).format(item.price);} catch {}
+    }
+    article.append(textEl("p","compare-price",price));
+    const detail=textEl("a","experience-link",w.reserve);
+    detail.href=experienceHref(item.id,searchInput.value,category,sort);
+    article.append(detail);
+    const remove=textEl("button","compare-remove",w.removeCompare);
+    remove.type="button";
+    remove.addEventListener("click",()=>{comparison=toggleComparison(comparison,item.id);render();});
+    article.append(remove);
+    return article;
+  });
+  $("[data-compare-results]").replaceChildren(...nodes);
 }
 function render() {
   const w = words[locale];
@@ -155,6 +197,7 @@ function render() {
   $("[data-count]").textContent = w.count(matches.length);
   const state = $("[data-state]");
   state.hidden = matches.length > 0;
+  renderComparison(valid);
   if (!matches.length) {
     const kind = error ? "error" : valid.length === 0 ? "empty" : view === "favorites" && !favorites.length ? "noFavorite" : "noMatch";
     $("[data-state-title]").textContent = w[kind + "Title"];
@@ -165,6 +208,7 @@ $("[data-search-form]").addEventListener("submit",(event) => {event.preventDefau
 $("[data-category]").addEventListener("change",(event) => {category=event.target.value;refreshUrl();render();});
 $("[data-sort]").addEventListener("change",(event)=>{sort=normalizeSort(event.target.value);refreshUrl();render();});
 $("[data-clear]").addEventListener("click",()=> {searchInput.value="";category="";sort="source";view="all";refreshUrl();render();});
+$("[data-compare-clear]").addEventListener("click",()=>{comparison=[];render();});
 document.querySelectorAll("[data-view]").forEach((node) => node.addEventListener("click",()=>{view=node.dataset.view;render();}));
 document.querySelectorAll("[data-lang]").forEach((node) => node.addEventListener("click",()=>setLocale(node.dataset.lang)));
 $("[data-year]").textContent = String(new Date().getFullYear());

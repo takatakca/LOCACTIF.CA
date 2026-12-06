@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { filterCatalog, normalizeProduct, safeBookingUrl, experienceHref, explorerReturnHref, sortCatalog, normalizeSort } from "../site/catalog-utils.mjs";
+import { filterCatalog, normalizeProduct, safeBookingUrl, experienceHref, explorerReturnHref, sortCatalog, normalizeSort, toggleComparison } from "../site/catalog-utils.mjs";
 
 test("accepts only HTTPS booking links from a configured trusted origin", () => {
   assert.equal(safeBookingUrl("https://locactif.ca/book/1", ["https://locactif.ca"]), "https://locactif.ca/book/1");
@@ -113,4 +113,20 @@ test("sorting is preserved through a detail view and only allowlisted in return 
   assert.match(html,/data-sort/);
   assert.match(html,/data-sort-note/);
   assert.match(js,/lastSync:"Dernier import du catalogue"/);
+});
+
+test("compare a bounded selection of published catalog identities only",()=>{
+  let chosen=toggleComparison([],"1");
+  chosen=toggleComparison(chosen,"2");
+  chosen=toggleComparison(chosen,"3");
+  assert.deepEqual(chosen,["1","2","3"]);
+  assert.deepEqual(toggleComparison(chosen,"4"),chosen);
+  assert.deepEqual(toggleComparison(chosen,"2"),["1","3"]);
+  assert.deepEqual(toggleComparison(chosen,"bad-id"),chosen);
+  const html=readFileSync(new URL("../site/explore.html",import.meta.url),"utf8");
+  const js=readFileSync(new URL("../site/explore.js",import.meta.url),"utf8");
+  assert.match(html,/data-compare-panel/);
+  assert.match(html,/data-compare-results/);
+  assert.match(js,/renderComparison\(valid\)/);
+  assert.ok(!js.includes("innerHTML"));
 });
