@@ -1,4 +1,5 @@
 import { validateCatalog } from "./catalog-verify.mjs";
+import { verifyLiveFiles } from "./live-integrity.mjs";
 
 const address = process.argv[2] || process.env.LOCACTIF_SMOKE_BASE_URL;
 if (!address) {
@@ -74,6 +75,8 @@ async function smoke() {
     const asset = await request(path);
     if (!asset.body.includes(token)) throw new Error(path + " content mismatch");
   }
+  const verified = await verifyLiveFiles({baseUrl:base.href});
+  console.log("LIVE SOURCE INTEGRITY passed for " + verified.length + " public files against the checked-out main commit");
   console.log("LIVE HTTP smoke checks passed for " + base.origin + " (catalog items: " + catalog.items.length + ")");
 }
 
