@@ -1,3 +1,9 @@
+# LOCACTIF — Incident du domaine (5 décembre 2026)
+
+**`locactif.ca` ne résout plus en DNS** : audit CIRA GitHub du 5 décembre, `client hold` + `auto renew period`. Voir [issue P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4). La vitrine de préparation `https://locactif-ca.vercel.app` reste accessible, son contenu est vérifié (17 fichiers SHA-256 identiques au Git checkout). Aucun produit réel, système de réservation ou paiement n'est disponible sur ce prototype. Le domaine commercial ne peut pas être dirigé vers Vercel sans restauration/inventaire de l'ancien WordPress.
+
+---
+
 # LOCACTIF.CA
 
 LOCACTIF est un projet de **découverte et réservation d'activités et d'expériences locales**. L'orientation issue de travaux antérieurs prévoit des sorties, ateliers, événements, dégustations et expériences ; le catalogue historique utilisait WordPress/WooCommerce et des extensions de réservation.
