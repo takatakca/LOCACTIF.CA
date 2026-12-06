@@ -156,13 +156,16 @@ function renderComparison(valid) {
     const article=textEl("article","compare-item","");
     article.append(textEl("h3","",item.name));
     article.append(textEl("p","compare-categories",item.categories.join(" · ") || w.categoryFallback));
+    article.append(textEl("p","compare-description",item.description || ""));
     let price=w.priceUnknown;
     if (typeof item.price==="number" && item.currency) {
       try {price=new Intl.NumberFormat(locale==="fr"?"fr-CA":"en-CA",{style:"currency",currency:item.currency}).format(item.price);} catch {}
     }
     article.append(textEl("p","compare-price",price));
     const detail=textEl("a","experience-link",w.reserve);
-    detail.href=experienceHref(item.id,searchInput.value,category,sort);
+    detail.href=item.url;
+    detail.rel="noopener noreferrer";
+    detail.target="_blank";
     article.append(detail);
     const remove=textEl("button","compare-remove",w.removeCompare);
     remove.type="button";
