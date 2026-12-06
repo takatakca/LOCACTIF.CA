@@ -1,3 +1,15 @@
+# Actualisation au 5 décembre 2026
+
+**LOCACTIF n'est pas achevé.** La vitrine FR/EN, recherche/favoris locaux et fiches de catalogue sont fonctionnelles sur l'alias Vercel, mais le catalogue est vide, sans réservation, paiement, admin, ni identité TAKATAK vérifiée.
+
+**Incident principal P0 :** [issue #4](https://github.com/takatakca/LOCACTIF.CA/issues/4). Audit GitHub Actions [`47593883680`](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47593883680) : domaine apex et www en `ENOTFOUND`. Registre CIRA : `client hold` + `auto renew period`, expiration `2027-11-03T23:44:59Z`. Les anciens résultats Apache 403/404 du 16 octobre restent des preuves historiques, mais ne sont plus l'état DNS du 5 décembre. Aucun changement DNS ni paiement lancé.
+
+**Tests réussis :** code `b9ff53637e5a5d7426f3260432e71e84b34ea20c`, Actions `47593883643` SUCCESS, vérification HTTP en HTTPS + correspondance SHA-256 de 17 fichiers de `site/` au contenu effectivement servi par `https://locactif-ca.vercel.app`. Audit public périodique en lecture seule. Connecteur Vercel bloqué par 403 de scope équipe ; pas de nouveau READY attesté par fournisseur.
+
+**Échéance à vérifier :** relevé MochaHost du 3 novembre `14/12/2026`, ancien avis `03/11/2026`, expiration CIRA auto-renouvelée `03/11/2027` — les trois dates peuvent désigner des mécanismes distincts et ne prouvent pas l'activation. Ne jamais basculer `locactif.ca` sur Vercel tant que les sauvegardes WordPress et réservations historiques ne sont pas inventoriées.
+
+---
+
 # PROJECT_STATUS — LOCACTIF.CA
 
 Dernière inspection : 16 octobre 2026. **Socle statique de découverte publié, testé, sécurisé ; produit de réservation et intégration TAKATAK non terminés.**
