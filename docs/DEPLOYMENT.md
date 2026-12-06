@@ -1,3 +1,13 @@
+# Note de déploiement — 5 décembre 2026
+
+- `https://locactif-ca.vercel.app` fonctionne : le job GitHub Actions [`47593883643`](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47593883643) a réussi le smoke et la comparaison SHA-256 des **17 fichiers publics** avec les sources de `main` au commit `b9ff53637e5a5d7426f3260432e71e84b34ea20c`. Il ne s'agit **pas** d'une validation de transactions.
+- Le connecteur Vercel `list_deployments` répond **403 forbidden** sous scope `takatakcas-projects` dans cette session. La réautorisation par consentement d'équipe est nécessaire pour attester un nouveau statut fournisseur `READY` ; ne pas inventer une preuve de SHA Vercel.
+- **Incident commercial P0 :** `locactif.ca` est `client hold` au registre CIRA et `ENOTFOUND` côté DNS selon [`47593883680`](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47593883680). L'ancien site WordPress n'est pas servi. Voir [issue #4](https://github.com/takatakca/LOCACTIF.CA/issues/4). Ce n'est **pas** résoluble par un redéploiement Vercel.
+- Une sonde RDAP + HTTP **lecture seule** tourne chaque lundi 14:37 UTC pour suivre le statut ; pas d'écriture ni de renouvellement automatique par l'agent.
+- Le domaine commercial ne doit pas pointer sur Vercel tant que le site WordPress, les commandes et les sauvegardes ne sont pas inventoriés.
+
+---
+
 # DEPLOYMENT — LOCACTIF.CA
 
 Dernière inspection : 2026-10-15.
