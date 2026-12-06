@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {CIRA_RDAP, inspectRegistration} from "../scripts/domain-rdap.mjs";
+import {CIRA_RDAP, inspectRegistration, assessRegistryDelegation} from "../scripts/domain-rdap.mjs";
 
 function fixture(body,{status=200,url=CIRA_RDAP,type="application/rdap+json"}={}) {
   return {ok:status===200,status,redirected:false,url,
@@ -41,4 +41,19 @@ test("supports absent or redacted expiry without inventing a date",async()=>{
   const r=await inspectRegistration(async()=>fixture({ldhName:"locactif.ca",status:[],events:[]}));
   assert.equal(r.expiration,null);
   assert.deepEqual(r.nameservers,[]);
+});
+
+test("a registry hold is blocking even when auto-renew advances the expiration date",()=>{
+  assert.deepEqual(assessRegistryDelegation({statuses:["auto renew period","client hold"]}),{
+    state:"blocked",holds:["client hold"]
+  });
+  assert.deepEqual(assessRegistryDelegation({statuses:["server hold","client transfer prohibited"]}),{
+    state:"blocked",holds:["server hold"]
+  });
+  assert.deepEqual(assessRegistryDelegation({statuses:["auto renew period"]}),{
+    state:"not-held",holds:[]
+  });
+  assert.deepEqual(assessRegistryDelegation({statuses:[]}),{
+    state:"unknown",holds:[]
+  });
 });

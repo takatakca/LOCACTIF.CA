@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - scripts/source-audit.mjs
+      - scripts/source-health.mjs
+      - scripts/domain-rdap.mjs
       - .github/workflows/source-audit.yml
   workflow_dispatch:
   schedule:
@@ -26,4 +28,5 @@ jobs:
       - name: Inspect historical LOCACTIF public WordPress endpoints
         run: node scripts/source-audit.mjs
       - name: Read official CIRA domain registration (public RDAP only)
+        if: always() # Run even if the WordPress/DNS probe fails; both failures are relevant.
         run: node scripts/domain-rdap.mjs

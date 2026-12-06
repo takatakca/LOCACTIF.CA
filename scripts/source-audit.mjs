@@ -1,4 +1,5 @@
 import { lookup, resolveNs, resolveSoa } from "node:dns/promises";
+import { assessSourceAvailability } from "./source-health.mjs";
 
 const allowedHosts = new Set(["locactif.ca","www.locactif.ca"]);
 const origins = ["https://locactif.ca", "https://www.locactif.ca"];
@@ -36,12 +37,15 @@ async function request(path, origin) {
   throw new Error("More than three redirects");
 }
 
-console.log("LOCACTIF HISTORICAL SOURCE AUDIT — read-only HTTPS GET; no auth, no writes");
+console.log("LOCACTIF LIVE HISTORICAL SOURCE AUDIT — read-only HTTPS GET; no auth, no writes");
+const unavailable = [];
 for (const origin of origins) {
   const domain = new URL(origin).hostname;
   console.log("SOURCE:",origin);
+  let dnsOk = false, homepageStatus = null, storeApiUsable = false;
   try {
     const addresses=await lookup(domain,{all:true});
+    dnsOk = addresses.length > 0;
     console.log("DNS:",addresses.length ? addresses.map(x=>x.address).join(", ") : "no records");
   } catch(error) {
     console.log("DNS: unavailable ("+error.code+")");
@@ -65,6 +69,7 @@ for (const origin of origins) {
     try {
       const r=await request(path,origin);
       console.log(label+": HTTP "+r.status+" at "+r.url+" ("+r.contentType+")");
+      if (label === "homepage") homepageStatus = r.status;
       if(label==="homepage") console.log("Web server header:",r.server,"| Technology header:",r.poweredBy);
       if(label==="homepage") {
         const html=r.body.toLowerCase();
@@ -75,8 +80,9 @@ for (const origin of origins) {
           if(label==="wp-json index"){
             const routes=Object.keys(data.routes||{});
             console.log("WP REST index:",data.namespaces ? "namespaces present" : "unrecognized format","| WooCommerce Store API route:",routes.some(x=>x.includes("/wc/store/")) ? "listed" : "not listed");
-          } else {
-            console.log("Public Store API:",Array.isArray(data) ? "array of "+data.length+" sample item(s) (NOT full inventory)" : "not a product array");
+          } else if (label === "WooCommerce Store API sample") {
+            storeApiUsable = Array.isArray(data);
+            console.log("Public Store API:",storeApiUsable ? "array of "+data.length+" sample item(s) (NOT full inventory)" : "not a product array");
           }
         } catch(error){console.log("JSON parse error:",error.message);}
       }
@@ -84,5 +90,12 @@ for (const origin of origins) {
       console.log(label+": unavailable — "+error.message);
     }
   }
+  const result = assessSourceAvailability({dnsOk, homepageStatus, storeApiUsable});
+  console.log("LIVE SOURCE STATUS:",origin,result.ok ? "available for read-only inventory inspection" : "UNAVAILABLE: "+result.problems.join(", "));
+  if (!result.ok) unavailable.push(origin+": "+result.problems.join(", "));
+}
+if (unavailable.length) {
+  console.error("::error title=LOCACTIF historical source unavailable::"+unavailable.join(" | "));
+  process.exitCode = 1; // Prevent a green monitoring run when the public domain or Store API is broken.
 }
 console.log("Audit finished. This read-only probe does NOT establish ownership, booking integrity, or permission to migrate customer data.");

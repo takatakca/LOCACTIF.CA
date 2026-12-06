@@ -38,14 +38,33 @@ export async function inspectRegistration(fetchImpl = fetch) {
   return {domain:"locactif.ca",registry:"CIRA (.ca)",expiration, statuses,nameservers};
 }
 
+export function assessRegistryDelegation(summary) {
+  const statuses = Array.isArray(summary?.statuses)
+    ? summary.statuses.filter(x=>typeof x==="string").map(x=>x.trim().toLowerCase())
+    : [];
+  const holds = statuses.filter(x=>x==="client hold" || x==="server hold");
+  if (holds.length) return {state:"blocked",holds};
+  if (!statuses.length) return {state:"unknown",holds:[]};
+  return {state:"not-held",holds:[]}; // Does not prove DNS or HTTP reachability.
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const summary=await inspectRegistration();
     console.log("CIRA RDAP registration status (not hosting renewal):",JSON.stringify(summary));
     if (!summary.expiration) console.log("CIRA expiration: not publicly confirmed");
+    const delegation = assessRegistryDelegation(summary);
+    if (delegation.state === "blocked") {
+      console.error("::error title=LOCACTIF registry hold::CIRA reports "+delegation.holds.join(", ")+"; registrar action required. Registration expiration is not proof of payment.");
+      process.exitCode = 1;
+    } else if (delegation.state === "unknown") {
+      console.error("::warning title=LOCACTIF registry unknown::CIRA returned no public registration status; do not assume the domain is healthy.");
+      process.exitCode = 2;
+    } else console.log("CIRA registry: no hold reported (DNS/WordPress must still be checked).");
   } catch(error) {
     // The domain is critical, but this monitoring probe is advisory: do not
     // mark all deploy checks red when registry rate-limits public RDAP.
     console.warn("CIRA RDAP could not be verified; no registrar status inferred:",error.message);
+    process.exitCode = 2; // Unknown is not healthy.
   }
 }
