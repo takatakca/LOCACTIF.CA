@@ -1,3 +1,14 @@
+# MISE À JOUR LIVE — 5 décembre 2026, 23 h HNE
+
+**Application de préparation :** https://locactif-ca.vercel.app ; [CI/smoke 47606620860](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620860) SUCCESS pour le commit `e8dbf53d6e0f5cc994a6e7d2affa122a340cc786` : 17 fichiers contrôlés octet par octet en HTTPS. Les fichiers frontend réellement servis correspondent au checkout GitHub `main`.
+
+**Statut fournisseur Vercel :** lecture `list_deployments` renvoie 403 sur le scope `takatakcas-projects` ; sans autorisation rétablie, ne pas prétendre confirmer un READY fournisseur ni la SHA retournée par l'API. **Domaine commercial `locactif.ca` : indisponible** (DNS ENOTFOUND, client hold confirmé CIRA). Aucune modification DNS ni promotion de l'alias vers le domaine commercial.
+
+**Audit indépendant :** [run 47606620907](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620907) est **FAILURE à juste titre** pour la source WordPress et CIRA. `scripts/source-audit.mjs` rend désormais un statut d'échec lorsqu'il ne peut pas vérifier DNS, accueil et Store API ; `scripts/domain-rdap.mjs` rend échec pour hold/indéterminé. `source-audit.yml` continue sa lecture du registre même après l'échec de WordPress, sans secret ni écriture fournisseur. Ne pas supprimer ces erreurs pour rendre le workflow artificiellement vert.
+
+**Interdictions opérationnelles :** LIVE uniquement. Sans oui de Matt par item, ne pas payer, renouveler, envoyer un email/message externe, contacter le registraire, modifier DNS/WordPress ni engager une transaction. Première action humaine : lever le `client hold` auprès du registraire, [issue #4](https://github.com/takatakca/LOCACTIF.CA/issues/4), puis vérifier les sauvegardes WooCommerce/WordPress avant toute bascule.
+
+---
 # Note de déploiement — 5 décembre 2026
 
 - `https://locactif-ca.vercel.app` fonctionne : le job GitHub Actions [`47593883643`](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47593883643) a réussi le smoke et la comparaison SHA-256 des **17 fichiers publics** avec les sources de `main` au commit `b9ff53637e5a5d7426f3260432e71e84b34ea20c`. Il ne s'agit **pas** d'une validation de transactions.

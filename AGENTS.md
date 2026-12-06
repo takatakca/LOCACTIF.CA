@@ -1,3 +1,10 @@
+# DIRECTIVES PRIORITAIRES — 5 décembre 2026
+
+**LIVE seulement.** Vérifier `main`, les notes Google Drive et les réponses HTTPS réelles. Aucun achat, renouvellement, paiement, message externe ou prise de contact tiers sans **oui explicite de Matt par item**. Ne pas inventer un environnement staging comme preuve de production ; ne jamais utiliser de données clients dans les tests ni de produits synthétiques sur le site.
+
+L'incident registrar [#4](https://github.com/takatakca/LOCACTIF.CA/issues/4) reste P0 : le registre CIRA renvoie `client hold`; `locactif.ca` ne résout plus. Le pipeline `source-audit.yml` **doit échouer** en présence de DNS/Store API indisponible ou de hold registre (l'échec signifie panne LIVE détectée, non erreur CI du prototype). La CI `site.yml` doit au contraire valider indépendamment les assets de l'alias Vercel, sans masquer le domaine commercial en panne. Conserver WordPress, données historiques, DNS et `noindex`.
+
+---
 
 ## Reprise prioritaire — 5 décembre 2026
 Lire d'abord [l'issue P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4) et `docs/AGENT_HANDOFF.md`. Le registre CIRA annonce `client hold` et les deux noms `locactif.ca` ne résolvent pas ; les anciens 403/404 Apache datent d'octobre et ne représentent plus le dernier état. **Aucun changement Git, DNS ou Vercel ne réactive `client hold`**. Vérifier l'accès au registraire et préserver les WordPress/DB historiques. `site/catalog.json` demeure vide ; ne pas fabriquer d'offres.

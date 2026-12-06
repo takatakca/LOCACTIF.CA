@@ -1,3 +1,24 @@
+# RELÈVE ACTUELLE — LOCACTIF.CA — 5 décembre 2026, 23 h (HNE)
+
+**Source de vérité :** GitHub `main` et les notes Drive existantes ; préserver l'historique ci-dessous. Dernier SHA de **code** validé avant cette relève : `e8dbf53d6e0f5cc994a6e7d2affa122a340cc786`. La SHA exacte du commit documentaire ultérieur doit être relue dans GitHub.
+
+**Mission exécutée :** correction du monitoring LIVE qui retournait vert alors que le domaine était suspendu. `scripts/source-audit.mjs` classifie séparément DNS, accueil HTTP et vraie Store API WooCommerce; son statut de sortie devient non nul lorsque l'origine ne fonctionne pas. `scripts/domain-rdap.mjs` distingue `client hold`/`server hold` d'une simple période auto-renouvelée et échoue sur hold/état inconnu. `.github/workflows/source-audit.yml` exécute la sonde CIRA même si la sonde WordPress échoue, suit les changements des scripts et conserve uniquement les droits `contents: read`. Nouveaux tests `scripts/source-health.mjs`, `tests/source-health.test.mjs` et tests RDAP additionnels, `package.json` ajusté.
+
+**Preuves LIVE :**
+- GitHub [validation + smoke `47606620860`](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620860) = **SUCCESS**, `validate` et `smoke` verts sur `e8dbf53`. Le smoke compare 17 fichiers publics de https://locactif-ca.vercel.app au checkout du SHA Git (ne prouve pas les réservations).
+- GitHub [audit LIVE de l'origine `47606620907`](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620907) = **FAILURE attendue et réelle** : apex + www `ENOTFOUND`, accueil et Store API inaccessibles ; CIRA RDAP `client hold`, `auto renew period`, échéance administrative `2027-11-03T23:44:59Z`.
+- Vercel `list_deployments` reste **403 sur le scope d'équipe** ; aucune déclaration READY/API/alias provider sur le nouveau SHA. Les **octets publics**, eux, sont bien vérifiés par GitHub Actions.
+- Google Drive, « Liste maître des domaines clients MochaHost », dernière revue de portail datée du 3 novembre : `locactif.ca` actif alors, date commerciale `14/12/2026`; l'état CIRA de décembre est plus récent et prioritaire pour DNS.
+
+**Blocage P0 actuel :** [issue #4](https://github.com/takatakca/LOCACTIF.CA/issues/4) — registrar doit expliquer et lever `client hold`. La période auto-renouvelée ne prouve aucun paiement. Puis restaurer/récupérer l'ancien WordPress et ses sauvegardes/transactions avant tout changement d'hébergement. Contrat OIDC TAKATAK tenant-scoped encore non vérifié ; aucune réservation ou paiement réel. `site/catalog.json` reste vide intentionnellement.
+
+**Règles propriétaire :** LIVE uniquement ; aucun environnement de test présenté comme production ; aucun achat, renouvellement, changement DNS, message à MochaHost/registraire/client ou autre envoi externe sans **oui explicite de Matt, par item**. Les commits GitHub pour le dépôt et lectures publiques de diagnostic sont les seules actions techniques effectuées ici. Pas de secrets dans les notes, pas de force push.
+
+**Accès nécessaires :** panneau officiel du registraire (réactivation par personne autorisée), accès lecture MochaHost au DocumentRoot/backup fichiers+DB et commandes WooCommerce/YITH, contrat central TAKATAK Auth product=locactif, autorisation équipe Vercel pour l'API des déploiements.
+
+**Prochaine action exacte :** vérifier l'état de l'[issue #4](https://github.com/takatakca/LOCACTIF.CA/issues/4), faire constater au registraire la cause de `client hold` **sans contact externe ni paiement non autorisé** ; lorsque le domaine résout, relancer le workflow read-only et vérifier une Store API réelle, puis inventorier les sauvegardes et commandes avant import. Ensuite, seulement avec contrat approuvé, intégrer l'identité TAKATAK, les créneaux, réservations, paiements et permissions, sans fausse donnée.
+
+---
 # Relève prioritaire — 5 décembre 2026
 
 **Dépôt :** `takatakca/LOCACTIF.CA`, publication `main`. **Dernier commit technique vérifié :** `b9ff53637e5a5d7426f3260432e71e84b34ea20c` ; GitHub CI `47593883643` SUCCESS (`validate` + smoke HTTP avec intégrité SHA-256 de 17 fichiers). Audit `47593883680` exécuté avec succès, **mais domaine en panne**.

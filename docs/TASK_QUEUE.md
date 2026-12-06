@@ -1,3 +1,17 @@
+# PRIORITÉS ACTUELLES — 5 décembre 2026 (LIVE uniquement)
+
+| Tâche | État vérifié | Action suivante |
+|---|---|---|
+| LOC-023 — Monitoring LIVE honnête | **TERMINÉ code, CI verte** | `e8dbf53` ; [CI 47606620860](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620860) SUCCESS ; sondes indépendantes échouent si domaine/registre dégradés |
+| LOC-022 / incident #4 — `client hold` | **BLOQUÉ externe** | [audit 47606620907](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620907) FAILURE conforme au LIVE ; diagnostiquer et lever la suspension via registraire autorisé |
+| LOC-009 — Ancien WordPress | **BLOQUÉ DNS et accès hosting** | Rétablir le DNS puis valider DocumentRoot, sauvegardes fichiers+DB et commandes WooCommerce |
+| LOC-010 — TAKATAK Auth | **BLOQUÉ contrat vérifié** | Exiger discovery OIDC/JWKS/PKCE, audience, tenant et entitlements côté serveur |
+| LOC-008/011 — Réservations/paiements/admin | **NON RÉALISÉ** | Modèle métier et intégrations réelles, pas de commandes simulées |
+| LOC-024 — Contrôle Vercel fournisseur | **403 scope** | Réautoriser le projet team pour preuve Vercel READY sur SHA récent ; le smoke HTTPS est déjà vert |
+
+**Règle propriétaire :** aucun achat, renouvellement, message au registraire/client ou autre envoi externe, changement DNS ou démarche facturable sans oui explicite de Matt **par item**. Code/diagnostics en LIVE, pas de fausse staging. Conserver la vitrine `noindex` et les données WordPress.
+
+---
 # Priorités actualisées — 5 décembre 2026
 
 | ID | État actuel | Prochaine action prouvable |

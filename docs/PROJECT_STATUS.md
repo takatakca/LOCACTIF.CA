@@ -1,3 +1,14 @@
+# ACTUALISATION — LOCACTIF.CA — 5 décembre 2026, 23 h HNE
+
+**Statut LIVE du site commercial : INDISPONIBLE.** L'audit [47606620907](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620907) **échoue à dessein** : DNS apex et www `ENOTFOUND`, source WordPress et Store API non accessibles ; CIRA indique `client hold` et `auto renew period`. La panne est au registre/délégation DNS, non réparée par Vercel. Voir [issue P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4).
+
+**Statut LIVE du socle Vercel indépendant : VALIDÉ PAR HTTP.** Commit technique `e8dbf53d6e0f5cc994a6e7d2affa122a340cc786` ; [CI 47606620860](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620860) **SUCCESS**, tests + smoke HTTPS, empreintes exactes des 17 assets. La lecture du statut fournisseur Vercel reste bloquée par un 403 de scope, donc aucun READY fournisseur récent attesté.
+
+**Corrections :** audit WordPress fail-closed lorsque DNS, accueil ou Store API indisponibles ; audit CIRA fail-closed sur hold/indéterminé, avec exécution même après échec HTTP ; tests nouveaux. Aucune offre, réservation ou transaction fictive publiée. Les notes Google Drive ont été consultées : dernière confirmation MochaHost du 3 novembre indiquait `14/12/2026`, non équivalente à l'expiration auto-renouvelée CIRA `03/11/2027`.
+
+**Objectif 100 % non atteint :** réactivation du domaine par le registraire, préservation WordPress/commandes/abonnements, source réelle WooCommerce, TAKATAK Auth et autorisations serveur, créneaux, paiements et support restent bloqués/non construits. Ne pas changer DNS ni envoyer de message externe sans consentement explicite par action.
+
+---
 # Actualisation au 5 décembre 2026
 
 **LOCACTIF n'est pas achevé.** La vitrine FR/EN, recherche/favoris locaux et fiches de catalogue sont fonctionnelles sur l'alias Vercel, mais le catalogue est vide, sans réservation, paiement, admin, ni identité TAKATAK vérifiée.

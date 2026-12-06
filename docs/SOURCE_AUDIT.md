@@ -1,3 +1,12 @@
+# AUDIT LIVE — 5 décembre 2026, 23 h HNE
+
+Nouveau comportement intentionnel : un audit exécuté n'est **pas** un site sain. [Run 47606620907](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620907) : **FAILURE** après lecture complète, car `locactif.ca` et `www.locactif.ca` affichent `ENOTFOUND` et toutes les lectures WordPress/Store API échouent ; RDAP CIRA retourne `client hold` et `auto renew period`. La date auto-renouvelée `2027-11-03T23:44:59Z` n'est pas une preuve de règlement. `scripts/source-audit.mjs` et `scripts/domain-rdap.mjs` signalent désormais ces dégradations par code de sortie non nul et annotations GitHub Actions. La sonde RDAP tourne même après échec du WordPress grâce à `if: always()`.
+
+La [CI applicative distincte 47606620860](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47606620860) reste verte, avec 17 octets/fichiers de la vitrine Vercel vérifiés contre `main`. Cela ne permet pas de déclarer la source WordPress rétablie.
+
+Toutes les requêtes d'audit sont des lectures publiques sans secret ni écriture. **Aucun achat ou envoi externe sans oui exprès de Matt par item.** Issue P0 [#4](https://github.com/takatakca/LOCACTIF.CA/issues/4) reste bloquée jusqu'à action au registraire.
+
+---
 # Réévaluation officielle — 5 décembre 2026
 
 **ATTENTION : les mesures HTTP 403/404 d'octobre sont désormais obsolètes pour l'état DNS courant.**
