@@ -1,3 +1,24 @@
+# Rotation handoff — 11 décembre 2026, 09 h 15 HNE
+
+**Projet retenu pour la rotation :** `takatakca/LOCACTIF.CA`. Le dépôt a été confirmé dans la liste des 95 dépôts accessibles du compte GitHub, public, non archivé, avec droits de lecture/écriture. Son nom ne fait pas partie de la liste d'exclusion de la rotation. Le dépôt `deli-aden-online` a également été écarté conformément à l'interdiction Délices d'Aden.
+
+**Revue GitHub :**
+- Branche : `main`; SHA examiné avant cette note : `e270c0f0601bb5a3373881570b2a51c53b216514` (6 décembre).
+- PR #1 et #2 : fermées et fusionnées ; aucune PR ouverte lors de la revue.
+- CI principale : [run 47668163302](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47668163302), SUCCESS sur ce SHA.
+- Audit public de la source : [run 47981350979](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47981350979), FAILURE intentionnelle du contrôle de santé le 8 décembre. Les journaux indiquent `ENOTFOUND` pour apex/www et CIRA RDAP `client hold`; ce résultat ne doit pas être maquillé en CI verte.
+- Issue de suivi existante : [P0 #4](https://github.com/takatakca/LOCACTIF.CA/issues/4), laissée ouverte.
+
+**Vitrine et données :** le catalogue `site/catalog.json` est toujours vide (`items: []`), sans offres synthétiques. La dernière CI principale atteste le succès des validations et du smoke HTTPS de l'alias Vercel ; elle ne prouve ni le rétablissement du domaine commercial ni le fonctionnement d'une réservation/paiement. Une tentative HTTP directe depuis l'environnement d'exécution ChatGPT le 11 décembre n'a pas pu résoudre les hôtes testés, y compris l'alias Vercel ; ce test local est donc non concluant et ne remplace pas les journaux GitHub Actions.
+
+**Concurrence — contrôle documentaire du 11 décembre :** les pages officielles de [GetYourGuide — Montréal](https://www.getyourguide.com/pointe-a-calliere-museum-l89438/) et de [Viator — Montréal](https://www.viator.com/en-CA/Montreal/d625) exposent un catalogue concurrent actif, avec filtres et informations de réservation, prix/durée et avis selon les offres. Le comparateur LOCACTIF ne doit afficher que des offres réelles validées ; en l'absence de catalogue, il reste masqué.
+
+**Actions de cette reprise :** revue dépôt, issue, PR, CI, audit public, catalogue et repères concurrentiels ; aucune modification de code fonctionnel, aucun déploiement manuel, achat, paiement, contact externe, reset ou changement DNS. Cette note est documentaire uniquement. Reprendre les actions métier selon `docs/TASK_QUEUE.md` et l'issue P0 #4 lorsque les conditions d'accès/autorisation seront réunies.
+
+**Accès Drive :** aucune modification Drive n'a été exécutée dans cette session ; le connecteur Google Drive est déclaré `DISABLED_BY_ADMIN` / `NOT_AVAILABLE`.
+
+---
+
 ## Vérification additionnelle — 6 décembre 2026, 10 h 40 HNE
 
 **Évolution LIVE livrée :** comparateur bilingue d'au plus **trois offres réellement importées** dans Explorer, sélection et retrait accessibles depuis les fiches de liste, comparaison côté navigateur des noms, catégories, descriptions et prix publiés, liens sortants vers l'origine officielle uniquement. Aucune comparaison de notes, durée, calendrier, conditions d'annulation ou réservation n'est affichée si l'information n'existe pas. Le comparateur demeure caché tant que `site/catalog.json` ne contient aucune offre.
