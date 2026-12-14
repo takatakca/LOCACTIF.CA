@@ -28,7 +28,8 @@ if (unexpectedFlags.length) {
       const existing = JSON.parse(await readFile(file,"utf8"));
       const review = reviewCatalogUpdate(existing,catalog,{
         allowEmpty: process.env.ALLOW_EMPTY_CATALOG === "true",
-        confirmShrink: process.env.CONFIRM_CATALOG_SHRINK === "true"
+        confirmShrink: process.env.CONFIRM_CATALOG_SHRINK === "true",
+        confirmOriginChange: process.env.CONFIRM_CATALOG_ORIGIN_CHANGE === "true"
       });
       console.log("Catalog change preview:",JSON.stringify(review));
       await publishCatalogAtomically(file,catalog);
