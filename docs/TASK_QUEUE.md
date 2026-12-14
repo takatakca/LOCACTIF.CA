@@ -103,3 +103,13 @@ Administrateur de l'hébergement du WordPress historique (lecture fichiers/confi
 | LOC-031 — Contrat listing/réservation | BROUILLON créé dans `docs/LISTING_BOOKING_CONTRACT.md` | Approbation propriétaire et contrats fournisseur/TAKATAK Auth requis; aucune fonctionnalité transactionnelle implémentée |
 
 **Priorité bloquante toujours P0 :** issue [#4](https://github.com/takatakca/LOCACTIF.CA/issues/4), statut registrar/DNS. Le domaine et l'origine WordPress ne sont pas certifiés; préserver `site/catalog.json` vide et `noindex`. Les travaux de cette branche ne changent ni `main` ni la production. CI PR à vérifier avant toute conclusion.
+
+## ACTUALISATION DE BRANCHE — 14 décembre 2026, 08 h 36 HNE
+
+| ID | État vérifié | Preuve / prochaine action |
+|---|---|---|
+| LOC-029 — Devise ISO 4217 | CI VALIDÉE SUR PR #6, NON LIVE | [run 49298724157](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298724157), 44/44 tests; attendre revue et décision de fusion |
+| LOC-030 — Changement d'origine catalogue | CI VALIDÉE SUR PR #6, NON LIVE | `CONFIRM_CATALOG_ORIGIN_CHANGE=true` requis même si le catalogue est vide; aucun changement d'origine exécuté |
+| LOC-031 — Contrat listing/réservation | BROUILLON DOCUMENTAIRE | `docs/LISTING_BOOKING_CONTRACT.md`; approbation propriétaire et contrats réels requis |
+
+La PR [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6) reste en brouillon, non fusionnée. `main` reste à `6cb8a997...`; aucun smoke HTTP de production n'a été exécuté par cette PR. LOC-022/#4, LOC-009, LOC-010 et LOC-008/011 demeurent bloqués/non réalisés.
