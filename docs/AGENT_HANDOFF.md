@@ -175,3 +175,9 @@ Aucun merge, déploiement, achat, paiement, email, envoi externe, reset, déconn
 - CI [49299071839](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299071839) SUCCESS sur cette tête exacte; job `validate` SUCCESS, `npm run check`, 44 tests réussis / 0 échec. `smoke` et `publish` SKIPPED pour le pull_request.
 - PR [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6) toujours DRAFT / OPEN / NON MERGÉE; base `main` `6cb8a997f0bef1f1d834361ca574d08aad4247a7` inchangée.
 - Ce contrôle confirme le code et les notes de la branche uniquement; aucun octet de production n'a été modifié ni contrôlé par ce run.
+
+## RÉCONCILIATION DE LA RÉGRESSION DE BRANCHE — 14 décembre 2026, 08 h 40 HNE
+- Après la mise à jour des notes par arbre Git, le commit documentaire `09e3112` avait été construit sur un arbre de base antérieur et a réintroduit l'ancienne expression `split(/\\s+/)`; la CI [49299308868](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299308868) a correctement échoué (38/44 tests). Aucun changement n'a atteint `main`.
+- Correction réappliquée directement sur la branche via le commit `7e79caab8ce0b6e9d184fbe76f211b2164450c6c`; lecture de la source confirmant `.split(" ")`.
+- Revalidation fraîche [49299495478](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299495478) SUCCESS sur ce SHA exact; `validate` SUCCESS, 44 tests réussis / 0 échec. `smoke` et `publish` SKIPPED sur pull_request.
+- La PR #6 demeure DRAFT, non fusionnée; `main` demeure `6cb8a997f0bef1f1d834361ca574d08aad4247a7`. CI-VALIDÉ SUR BRANCHE, PAS LIVE.
