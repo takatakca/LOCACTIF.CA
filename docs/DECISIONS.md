@@ -84,6 +84,3 @@ Par rapport à GetYourGuide, LOCACTIF ajoute un comparateur de 1 à 3 fiches **r
 
 ## D-029 — Contrat listing/réservation en brouillon
 **2026-12-14.** `docs/LISTING_BOOKING_CONTRACT.md` est une proposition pour l'issue #5, pas une API ni une autorisation d'implémentation. Les contrats fournisseur, TAKATAK Auth, disponibilité, PSP et règles métier doivent être confirmés avant tout checkout ou paiement. Le domaine et la source WordPress restent bloqués.
-
-## D-030 — Validation de la branche successor sans déclaration LIVE
-**2026-12-14.** La PR brouillon [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6) a été validée par GitHub Actions [49298724157](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298724157): `npm run check`, 44 tests réussis, 0 échec, sur le SHA de branche `220f1b66afe258c95c5700508fde4fc9cafd759b`. Les jobs smoke et publish ont été sautés pour l'événement pull_request. Cette preuve ne vaut ni merge, ni déploiement, ni disponibilité LIVE. `main` demeure à `6cb8a997...`.

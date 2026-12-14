@@ -169,3 +169,9 @@ Aucun merge, déploiement, achat, paiement, email, envoi externe, reset, déconn
 - CI fraîche [49298724157](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298724157) SUCCESS sur le SHA exact `220f1b66...`; job `validate` SUCCESS, `npm run check`, 44 tests réussis / 0 échec. Les jobs `smoke` et `publish` sont SKIPPED sur l'événement pull_request.
 - La PR reste DRAFT et NON fusionnée; `main` est inchangé. Aucun déploiement ni contrôle HTTP public frais n'a été obtenu dans cette passe. Les corrections sont **CI-VALIDÉES SUR BRANCHE, PAS LIVE**.
 - Les blocages #4 (registrar/DNS), WordPress/sauvegardes, Vercel fournisseur, contrats Auth et réservation restent ouverts.
+
+## RECONTRÔLE FINAL APRÈS MISE À JOUR DES NOTES — 14 décembre 2026, 08 h 37 HNE
+- Tête actuelle de la branche (après synchronisation des notes) : `ccfb2fb7d31ad590956f9cd2fc07589865e4dfaa`.
+- CI [49299071839](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299071839) SUCCESS sur cette tête exacte; job `validate` SUCCESS, `npm run check`, 44 tests réussis / 0 échec. `smoke` et `publish` SKIPPED pour le pull_request.
+- PR [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6) toujours DRAFT / OPEN / NON MERGÉE; base `main` `6cb8a997f0bef1f1d834361ca574d08aad4247a7` inchangée.
+- Ce contrôle confirme le code et les notes de la branche uniquement; aucun octet de production n'a été modifié ni contrôlé par ce run.
