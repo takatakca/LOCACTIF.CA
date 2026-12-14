@@ -84,3 +84,12 @@ Dernière inspection : 16 octobre 2026. **Socle statique de découverte publié,
 4. Bascule contrôlée de `locactif.ca`, QA navigateur mobile et transactions end-to-end.
 
 Le site statique est **pré-lancement** et reste `noindex`. Le statut Vercel READY et la CI verte ne prouvent pas l'achèvement du produit métier.
+
+---
+# ÉTAT SUCCESSOR — 14 décembre 2026, 08 h 36 HNE
+
+**Code proposé, non LIVE :** PR brouillon [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6), tête `220f1b66afe258c95c5700508fde4fc9cafd759b`, base `main` `6cb8a997f0bef1f1d834361ca574d08aad4247a7`. Elle renforce la validation ISO 4217, la confirmation explicite des changements d'origine et documente un contrat listing/réservation en brouillon.
+
+**CI de branche :** [run 49298724157](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298724157) SUCCESS; `npm run check`, 44 tests réussis, 0 échec. Le smoke HTTP de production et la publication sont SKIPPED sur pull_request. Ne pas assimiler cette réussite à une mise en production.
+
+**Production et source commerciale :** aucun nouveau HTTP/RDAP concluant obtenu dans cette session; le dernier audit source connu [47981350979](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47981350979) date du 8 décembre et échoue conformément à la panne observée à cette date. Issue P0 [#4](https://github.com/takatakca/LOCACTIF.CA/issues/4) reste ouverte. `site/catalog.json` reste vide intentionnellement. Aucune fusion, aucun déploiement, aucun changement DNS, aucun import ou paiement.
