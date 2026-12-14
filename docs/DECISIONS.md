@@ -84,3 +84,6 @@ Par rapport à GetYourGuide, LOCACTIF ajoute un comparateur de 1 à 3 fiches **r
 
 ## D-029 — Contrat listing/réservation en brouillon
 **2026-12-14.** `docs/LISTING_BOOKING_CONTRACT.md` est une proposition pour l'issue #5, pas une API ni une autorisation d'implémentation. Les contrats fournisseur, TAKATAK Auth, disponibilité, PSP et règles métier doivent être confirmés avant tout checkout ou paiement. Le domaine et la source WordPress restent bloqués.
+
+## D-031 — Revalidation après régression de l'arbre Git
+**2026-12-14.** Un arbre documentaire construit à partir d'une base obsolète a réintroduit temporairement l'ancienne expression de split du code devise; la CI [49299308868](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299308868) l'a détectée. La correction a été réappliquée par le commit `7e79caab8ce0b6e9d184fbe76f211b2164450c6c`; [CI 49299495478](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299495478) SUCCESS, 44/44 tests. `main` inchangé, PR #6 en brouillon, aucun smoke/publish; pas de preuve LIVE.
