@@ -161,3 +161,11 @@ Le chantier FESTIICE n'a pas été touché : GitHub montre les PR #5 et #6 ouver
 - TAKATAK Auth, contrat fournisseurs, disponibilité, réservation, PSP et politique de taxes/remboursements non approuvés.
 
 Aucun merge, déploiement, achat, paiement, email, envoi externe, reset, déconnexion, changement de compte ou modification de production. Le statut global reste **NON LIVE / NON TERMINÉ**.
+
+## VÉRIFICATION APRÈS CORRECTION — 14 décembre 2026, 08 h 36 HNE
+- PR [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6) ouverte en brouillon, base `main` à `6cb8a997f0bef1f1d834361ca574d08aad4247a7`, tête vérifiée `220f1b66afe258c95c5700508fde4fc9cafd759b`.
+- Première CI [49298505112](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298505112) en échec : expression de séparation de la liste ISO mal échappée; le journal a identifié les assertions affectées.
+- Correctif appliqué dans `site/catalog-utils.mjs` (séparation déterministe par espace), puis relecture de la branche.
+- CI fraîche [49298724157](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298724157) SUCCESS sur le SHA exact `220f1b66...`; job `validate` SUCCESS, `npm run check`, 44 tests réussis / 0 échec. Les jobs `smoke` et `publish` sont SKIPPED sur l'événement pull_request.
+- La PR reste DRAFT et NON fusionnée; `main` est inchangé. Aucun déploiement ni contrôle HTTP public frais n'a été obtenu dans cette passe. Les corrections sont **CI-VALIDÉES SUR BRANCHE, PAS LIVE**.
+- Les blocages #4 (registrar/DNS), WordPress/sauvegardes, Vercel fournisseur, contrats Auth et réservation restent ouverts.
