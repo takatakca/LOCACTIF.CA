@@ -96,3 +96,6 @@ Le site statique est **pré-lancement** et reste `noindex`. Le statut Vercel REA
 
 ## RECONTRÔLE FINAL DE LA PR — 14 décembre 2026, 08 h 37 HNE
 La tête courante de la PR brouillon #6 est `ccfb2fb7d31ad590956f9cd2fc07589865e4dfaa`. GitHub Actions [49299071839](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299071839) est SUCCESS sur ce SHA, avec 44 tests réussis et 0 échec. Les jobs `smoke` et `publish` sont SKIPPED sur pull_request. La base `main` reste `6cb8a997f0bef1f1d834361ca574d08aad4247a7`; PR #6 est DRAFT et non fusionnée. **Statut : CI-VALIDÉ SUR BRANCHE, NON LIVE.**
+
+## RÉGRESSION DE BRANCHE CORRIGÉE — 14 décembre 2026, 08 h 40 HNE
+Un commit documentaire avait été construit sur un arbre de base obsolète et avait réintroduit l'ancienne séparation de la liste de devises; la CI [49299308868](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299308868) l'a détecté (38/44). Correction réappliquée dans `7e79caab8ce0b6e9d184fbe76f211b2164450c6c`; la CI [49299495478](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299495478) SUCCESS sur ce SHA exact, 44/44 tests. Aucun changement sur `main`; smoke/publish sautés sur pull_request. La PR #6 reste DRAFT, NON LIVE.
