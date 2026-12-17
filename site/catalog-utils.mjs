@@ -1,5 +1,15 @@
 const allowedProtocol = "https:";
 
+// Stable ISO 4217 currency-code allowlist. Keep this deterministic across Node
+// and browser runtimes so importer, CI and UI reject the same unknown codes.
+const ISO_4217_CURRENCY_CODES = new Set(
+  "AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP CNY COP CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STN SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XDR XOF XPF XSU YER ZAR ZMW ZWL".split(" ")
+);
+
+export function isIso4217CurrencyCode(value) {
+  return typeof value === "string" && ISO_4217_CURRENCY_CODES.has(value);
+}
+
 export function safeBookingUrl(input, trustedOrigins = []) {
   if (typeof input !== "string" || !input) return null;
   try {
@@ -27,8 +37,9 @@ export function normalizeProduct(product, trustedOrigin) {
     Number.isInteger(unit) && unit >= 0 && unit <= 6
     ? Number(price.price) / 10 ** unit
     : null;
-  const currency = price && typeof price.currency_code === "string" && /^[A-Z]{3}$/.test(price.currency_code)
-    ? price.currency_code : null;
+  const rawCurrency = price?.currency_code;
+  const currency = isIso4217CurrencyCode(rawCurrency) ? rawCurrency : null;
+  if (price && rawCurrency !== undefined && rawCurrency !== null && currency === null) return null;
   const categories = Array.isArray(product.categories)
     ? [...new Set(product.categories.filter((c) => c && typeof c.name === "string").map((c) => c.name.replace(/<[^>]*>/g, "").trim().slice(0, 50)).filter(Boolean))].slice(0, 8)
     : [];
@@ -87,7 +98,7 @@ export function sortCatalog(items, requestedSort="source", locale="fr") {
   const byName=(a,b)=>collator.compare(a.name,b.name);
   if (mode==="name") return copy.sort(byName);
   const isPriced=item=>typeof item.price==="number" && Number.isFinite(item.price)
-    && item.price>=0 && typeof item.currency==="string" && /^[A-Z]{3}$/.test(item.currency);
+    && item.price>=0 && isIso4217CurrencyCode(item.currency);
   const direction=mode==="price-asc"?1:-1;
   return copy.sort((a,b)=>{
     const pricedA=isPriced(a),pricedB=isPriced(b);

@@ -75,3 +75,15 @@ Le rappel MochaHost du 14 novembre décrit `locactif.ca` expiré le 3 novembre, 
 
 ## D-026 — Comparaison locale d'expériences sans avis ni transactions fictives (2026-12-06)
 Par rapport à GetYourGuide, LOCACTIF ajoute un comparateur de 1 à 3 fiches **réelles et validées**, côté navigateur uniquement, sans persistance serveur, avec prix inchangés, descriptions et catégories de la source et liens officiels. Limite : absence de catalogue réel actuellement, donc aucune comparaison de données clients en production ; les fonctionnalités opérateurs, disponibilités et paiements restent non implémentées. Commit `857f821`, [CI/smoke 47668073872](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47668073872) SUCCESS.
+
+## D-027 — Codes de devise ISO 4217 reconnus
+**2026-12-14, branche de correction.** Une regex de trois lettres ne suffit pas à distinguer un code de devise reconnu d'une valeur inconnue. L'importateur, le schéma et le tri partagent désormais une liste stable de codes ISO 4217 reconnus; un produit avec code non reconnu est rejeté. La CI de la PR doit confirmer la correction avant toute intégration à main.
+
+## D-028 — Revue explicite de toute migration d'origine catalogue
+**2026-12-14, branche de correction.** Toute différence entre `existing.source_origin` et `incoming.source_origin` requiert `CONFIRM_CATALOG_ORIGIN_CHANGE=true`, même si le catalogue précédent est vide. L'approbation ne remplace pas l'inspection de la source, l'approbation des catégories ni la revue du diff. Aucun changement de source n'est exécuté dans cette passe.
+
+## D-029 — Contrat listing/réservation en brouillon
+**2026-12-14.** `docs/LISTING_BOOKING_CONTRACT.md` est une proposition pour l'issue #5, pas une API ni une autorisation d'implémentation. Les contrats fournisseur, TAKATAK Auth, disponibilité, PSP et règles métier doivent être confirmés avant tout checkout ou paiement. Le domaine et la source WordPress restent bloqués.
+
+## D-031 — Revalidation après régression de l'arbre Git
+**2026-12-14.** Un arbre documentaire construit à partir d'une base obsolète a réintroduit temporairement l'ancienne expression de split du code devise; la CI [49299308868](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299308868) l'a détectée. La correction a été réappliquée par le commit `7e79caab8ce0b6e9d184fbe76f211b2164450c6c`; [CI 49299495478](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299495478) SUCCESS, 44/44 tests. `main` inchangé, PR #6 en brouillon, aucun smoke/publish; pas de preuve LIVE.

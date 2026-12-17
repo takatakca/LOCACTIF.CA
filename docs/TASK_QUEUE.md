@@ -92,3 +92,17 @@ Priorité 1 : retrouver la source WordPress historique ou une sauvegarde et conf
 
 ## Accès requis
 Administrateur de l'hébergement du WordPress historique (lecture fichiers/config sans exposer les secrets), informations WordPress/Store API, puis contrat TAKATAK Auth (issuer, audience, entitlements et permissions) pour les futurs parcours authentifiés. Les API publiques testées ne répondent pas actuellement.
+
+---
+# REPRISE SUCCESSOR — 14 décembre 2026
+
+| ID | État sur la branche `fix/catalog-guards-and-booking-contract-20261214` | Vérification / suite |
+|---|---|---|
+| LOC-029 — Devise ISO 4217 | CORRECTION PROPOSÉE; validation stricte partagée par import, schéma et tri; codes inconnus rejetés | Test ajouté; attendre CI de la PR; non LIVE |
+| LOC-030 — Changement d'origine | GARDE RENFORCÉ; approbation explicite `CONFIRM_CATALOG_ORIGIN_CHANGE=true` même pour catalogue vide | Test ajouté; ne pas changer l'origine de production sans revue |
+| LOC-031 — Contrat listing/réservation | BROUILLON créé dans `docs/LISTING_BOOKING_CONTRACT.md` | Approbation propriétaire et contrats fournisseur/TAKATAK Auth requis; aucune fonctionnalité transactionnelle implémentée |
+
+**Priorité bloquante toujours P0 :** issue [#4](https://github.com/takatakca/LOCACTIF.CA/issues/4), statut registrar/DNS. Le domaine et l'origine WordPress ne sont pas certifiés; préserver `site/catalog.json` vide et `noindex`. Les travaux de cette branche ne changent ni `main` ni la production. CI PR à vérifier avant toute conclusion.
+
+## REVALIDATION APRÈS CORRECTION — 14 décembre 2026, 08 h 40 HNE
+LOC-029 et LOC-030 : CI de branche SUCCESS sur le commit `7e79caab8ce0b6e9d184fbe76f211b2164450c6c`, [run 49299495478](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299495478), 44/44 tests. Une régression documentaire intermédiaire (run 49299308868, 38/44) a été corrigée avant clôture. PR #6 reste DRAFT/non fusionnée; aucun smoke ni déploiement. Aucun changement de production.

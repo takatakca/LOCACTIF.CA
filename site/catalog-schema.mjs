@@ -1,4 +1,4 @@
-import { safeBookingUrl } from "./catalog-utils.mjs";
+import { safeBookingUrl, isIso4217CurrencyCode } from "./catalog-utils.mjs";
 
 export function validateCatalog(catalog) {
   const errors = [];
@@ -47,8 +47,7 @@ export function validateCatalog(catalog) {
         (typeof item.price !== "number" || !Number.isFinite(item.price) || item.price < 0)) {
       errors.push(location + " price invalid");
     }
-    if (item.currency !== null &&
-        (typeof item.currency !== "string" || !/^[A-Z]{3}$/.test(item.currency))) {
+    if (item.currency !== null && !isIso4217CurrencyCode(item.currency)) {
       errors.push(location + " currency invalid");
     }
     if (item.price !== null && item.currency === null) errors.push(location + " price has no currency");

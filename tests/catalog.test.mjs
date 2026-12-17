@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { filterCatalog, normalizeProduct, safeBookingUrl, experienceHref, explorerReturnHref, sortCatalog, normalizeSort, toggleComparison } from "../site/catalog-utils.mjs";
+import { filterCatalog, normalizeProduct, safeBookingUrl, experienceHref, explorerReturnHref, sortCatalog, normalizeSort, toggleComparison, isIso4217CurrencyCode } from "../site/catalog-utils.mjs";
+import { validateCatalog } from "../site/catalog-schema.mjs";
 
 test("accepts only HTTPS booking links from a configured trusted origin", () => {
   assert.equal(safeBookingUrl("https://locactif.ca/book/1", ["https://locactif.ca"]), "https://locactif.ca/book/1");
@@ -129,4 +130,27 @@ test("compare a bounded selection of published catalog identities only",()=>{
   assert.match(html,/data-compare-results/);
   assert.match(js,/renderComparison\(valid\)/);
   assert.ok(!js.includes("innerHTML"));
+});
+
+test("rejects unknown ISO 4217 currencies consistently in import, schema and sorting", () => {
+  assert.equal(isIso4217CurrencyCode("CAD"), true);
+  assert.equal(isIso4217CurrencyCode("USD"), true);
+  assert.equal(isIso4217CurrencyCode("ZZZ"), false);
+  const invalid = normalizeProduct({
+    id: 8, name:"Cours", permalink:"https://locactif.ca/cours",
+    categories:[{name:"Ateliers"}],
+    prices:{price:"1000",currency_code:"ZZZ",currency_minor_unit:2}
+  },"https://locactif.ca");
+  assert.equal(invalid, null, "unknown currency must not become a price-less published offer");
+  const badCatalog = {
+    schema_version:1, source_origin:"https://locactif.ca",
+    imported_at:"2026-12-14T12:00:00.000Z",
+    items:[{id:"8",name:"Cours",description:"",categories:["Ateliers"],url:"https://locactif.ca/cours",price:10,currency:"ZZZ"}]
+  };
+  assert.ok(validateCatalog(badCatalog).some(error=>error.includes("currency invalid")));
+  const rows=[
+    {id:"1",name:"CAD",price:10,currency:"CAD"},
+    {id:"2",name:"Unknown",price:1,currency:"ZZZ"}
+  ];
+  assert.deepEqual(sortCatalog(rows,"price-asc").map(x=>x.id),["1","2"]);
 });

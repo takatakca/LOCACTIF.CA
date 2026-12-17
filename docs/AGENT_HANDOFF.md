@@ -128,3 +128,56 @@
 
 ## Préservation
 Ne jamais forcer les pushs ni créer d'offres fictives. Seules les opérations en cours de session sont exécutées ; le prompt seul ne redémarre pas un agent. Cette relève est suffisante pour une reprise guidée par un orchestrateur externe autorisé.
+
+---
+# RELÈVE SUCCESSOR — 14 décembre 2026, 08 h 20 HNE
+
+## Sélection et périmètre
+Le chantier FESTIICE n'a pas été touché : GitHub montre les PR #5 et #6 ouvertes et les notes de relève identifient la PR #5 comme chantier actif. Pour éviter le doublon demandé, cette passe est exécutée sur le dépôt indépendant `takatakca/LOCACTIF.CA`. Aucune modification n'est faite à FESTIICE.
+
+## État relu avant écriture
+- `main` confirmé : `6cb8a997f0bef1f1d834361ca574d08aad4247a7` (11 décembre).
+- Aucune PR ouverte avant cette passe; issues #4 (P0 registrar/DNS) et #5 (contrat listing/réservation) ouvertes.
+- Dernière CI principale disponible : run [48801089979](https://github.com/takatakca/LOCACTIF.CA/actions/runs/48801089979), SUCCESS sur le SHA main ci-dessus (11 décembre).
+- Dernier audit public source disponible : [47981350979](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47981350979), FAILURE attendue le 8 décembre; aucun audit plus récent dans les dix derniers runs consultés.
+- `site/catalog.json` relu : `items=[]`, `imported_at=null`, `source_origin=https://locactif.ca`.
+- `WORKLOG.md` n'existe pas dans l'arbre actuel; la relève est tenue dans ce fichier et dans `docs/TASK_QUEUE.md`.
+- Les tentatives de lecture HTTP directe de locactif.ca, www, de l'alias Vercel et de CIRA RDAP via l'outil web ont été refusées par l'environnement. Cela est **non concluant**, pas une nouvelle preuve de panne ou de disponibilité.
+
+## Trois volets indépendants exécutés sur une branche isolée
+1. **Devise ISO 4217** : le code n'acceptait qu'une expression régulière de trois lettres; des valeurs inconnues comme `ZZZ` pouvaient donc passer. Ajout d'une liste stable de codes reconnus partagée par normalisation, schéma et tri; un produit avec code inconnu est rejeté au lieu de devenir une offre publiée sans prix. Test ajouté.
+2. **Changement d'origine du catalogue** : la protection précédente ne s'appliquait que si l'ancien catalogue contenait des items. Le garde exige maintenant `CONFIRM_CATALOG_ORIGIN_CHANGE=true` pour toute migration d'origine, même si le catalogue courant est vide. Le CLI transmet ce consentement explicite; test ajouté.
+3. **Contrat métier** : création de `docs/LISTING_BOOKING_CONTRACT.md`, brouillon non approuvé décrivant listing, provenance, devise, disponibilité, devis, réservation, tenant, idempotence, confidentialité et critères d'acceptation. Aucun endpoint ni flux transactionnel n'est prétendu existant.
+
+## Publication et vérification
+- Branche isolée : `fix/catalog-guards-and-booking-contract-20261214`, basée sur le SHA main confirmé ci-dessus.
+- Les changements ne sont pas sur `main`, ne sont pas déployés et ne sont pas LIVE. CI de la PR à venir; ne pas annoncer les corrections comme livrées en production.
+- Les tests automatisés visés sont `npm run check` (syntaxe, validation du catalogue et suite Node). Les résultats seront consignés après le contrôle GitHub Actions.
+
+## Blocages externes inchangés
+- Issue #4 : `clientHold`/DNS et intervention du registraire; aucun accès au panneau, paiement, renouvellement, contact ou modification DNS effectué.
+- WordPress/WooCommerce : DocumentRoot, sauvegardes fichiers+DB, commandes/abonnements et source API non retrouvés; aucune écriture/import.
+- Vercel : autorisation API fournisseur 403 dans les relevés précédents; aucune preuve READY fournisseur récente.
+- TAKATAK Auth, contrat fournisseurs, disponibilité, réservation, PSP et politique de taxes/remboursements non approuvés.
+
+Aucun merge, déploiement, achat, paiement, email, envoi externe, reset, déconnexion, changement de compte ou modification de production. Le statut global reste **NON LIVE / NON TERMINÉ**.
+
+## VÉRIFICATION APRÈS CORRECTION — 14 décembre 2026, 08 h 36 HNE
+- PR [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6) ouverte en brouillon, base `main` à `6cb8a997f0bef1f1d834361ca574d08aad4247a7`, tête vérifiée `220f1b66afe258c95c5700508fde4fc9cafd759b`.
+- Première CI [49298505112](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298505112) en échec : expression de séparation de la liste ISO mal échappée; le journal a identifié les assertions affectées.
+- Correctif appliqué dans `site/catalog-utils.mjs` (séparation déterministe par espace), puis relecture de la branche.
+- CI fraîche [49298724157](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298724157) SUCCESS sur le SHA exact `220f1b66...`; job `validate` SUCCESS, `npm run check`, 44 tests réussis / 0 échec. Les jobs `smoke` et `publish` sont SKIPPED sur l'événement pull_request.
+- La PR reste DRAFT et NON fusionnée; `main` est inchangé. Aucun déploiement ni contrôle HTTP public frais n'a été obtenu dans cette passe. Les corrections sont **CI-VALIDÉES SUR BRANCHE, PAS LIVE**.
+- Les blocages #4 (registrar/DNS), WordPress/sauvegardes, Vercel fournisseur, contrats Auth et réservation restent ouverts.
+
+## RECONTRÔLE FINAL APRÈS MISE À JOUR DES NOTES — 14 décembre 2026, 08 h 37 HNE
+- Tête actuelle de la branche (après synchronisation des notes) : `ccfb2fb7d31ad590956f9cd2fc07589865e4dfaa`.
+- CI [49299071839](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299071839) SUCCESS sur cette tête exacte; job `validate` SUCCESS, `npm run check`, 44 tests réussis / 0 échec. `smoke` et `publish` SKIPPED pour le pull_request.
+- PR [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6) toujours DRAFT / OPEN / NON MERGÉE; base `main` `6cb8a997f0bef1f1d834361ca574d08aad4247a7` inchangée.
+- Ce contrôle confirme le code et les notes de la branche uniquement; aucun octet de production n'a été modifié ni contrôlé par ce run.
+
+## RÉCONCILIATION DE LA RÉGRESSION DE BRANCHE — 14 décembre 2026, 08 h 40 HNE
+- Après la mise à jour des notes par arbre Git, le commit documentaire `09e3112` avait été construit sur un arbre de base antérieur et a réintroduit l'ancienne expression `split(/\\s+/)`; la CI [49299308868](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299308868) a correctement échoué (38/44 tests). Aucun changement n'a atteint `main`.
+- Correction réappliquée directement sur la branche via le commit `7e79caab8ce0b6e9d184fbe76f211b2164450c6c`; lecture de la source confirmant `.split(" ")`.
+- Revalidation fraîche [49299495478](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299495478) SUCCESS sur ce SHA exact; `validate` SUCCESS, 44 tests réussis / 0 échec. `smoke` et `publish` SKIPPED sur pull_request.
+- La PR #6 demeure DRAFT, non fusionnée; `main` demeure `6cb8a997f0bef1f1d834361ca574d08aad4247a7`. CI-VALIDÉ SUR BRANCHE, PAS LIVE.

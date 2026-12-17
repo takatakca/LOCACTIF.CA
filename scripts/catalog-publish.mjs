@@ -3,7 +3,7 @@ import { dirname, basename, join } from "node:path";
 import { writeFile, rename, rm } from "node:fs/promises";
 import { validateCatalog } from "../site/catalog-schema.mjs";
 
-export function reviewCatalogUpdate(existing, incoming, {allowEmpty = false, confirmShrink = false} = {}) {
+export function reviewCatalogUpdate(existing, incoming, {allowEmpty = false, confirmShrink = false, confirmOriginChange = false} = {}) {
   const incomingIssues = validateCatalog(incoming);
   if (incomingIssues.length) throw new Error("New catalog invalid: " + incomingIssues.join("; "));
   if (!existing) throw new Error("Existing catalog is required; preserve historical published inventory");
@@ -12,8 +12,8 @@ export function reviewCatalogUpdate(existing, incoming, {allowEmpty = false, con
   if (incoming.items.length === 0 && !allowEmpty) {
     throw new Error("Empty catalogue refused. ALLOW_EMPTY_CATALOG=true requires explicit inventory review");
   }
-  if (existing.items.length && existing.source_origin !== incoming.source_origin) {
-    throw new Error("Catalog origin changed; migration requires separate review");
+  if (existing.source_origin !== incoming.source_origin && !confirmOriginChange) {
+    throw new Error("Catalog origin changed; CONFIRM_CATALOG_ORIGIN_CHANGE=true requires explicit review");
   }
   if (existing.items.length && incoming.items.length * 2 < existing.items.length && !confirmShrink) {
     throw new Error("Catalog reduced by more than 50%; CONFIRM_CATALOG_SHRINK=true requires explicit review");

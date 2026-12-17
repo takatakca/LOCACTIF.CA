@@ -84,3 +84,18 @@ Dernière inspection : 16 octobre 2026. **Socle statique de découverte publié,
 4. Bascule contrôlée de `locactif.ca`, QA navigateur mobile et transactions end-to-end.
 
 Le site statique est **pré-lancement** et reste `noindex`. Le statut Vercel READY et la CI verte ne prouvent pas l'achèvement du produit métier.
+
+---
+# ÉTAT SUCCESSOR — 14 décembre 2026, 08 h 36 HNE
+
+**Code proposé, non LIVE :** PR brouillon [#6](https://github.com/takatakca/LOCACTIF.CA/pull/6), tête `220f1b66afe258c95c5700508fde4fc9cafd759b`, base `main` `6cb8a997f0bef1f1d834361ca574d08aad4247a7`. Elle renforce la validation ISO 4217, la confirmation explicite des changements d'origine et documente un contrat listing/réservation en brouillon.
+
+**CI de branche :** [run 49298724157](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49298724157) SUCCESS; `npm run check`, 44 tests réussis, 0 échec. Le smoke HTTP de production et la publication sont SKIPPED sur pull_request. Ne pas assimiler cette réussite à une mise en production.
+
+**Production et source commerciale :** aucun nouveau HTTP/RDAP concluant obtenu dans cette session; le dernier audit source connu [47981350979](https://github.com/takatakca/LOCACTIF.CA/actions/runs/47981350979) date du 8 décembre et échoue conformément à la panne observée à cette date. Issue P0 [#4](https://github.com/takatakca/LOCACTIF.CA/issues/4) reste ouverte. `site/catalog.json` reste vide intentionnellement. Aucune fusion, aucun déploiement, aucun changement DNS, aucun import ou paiement.
+
+## RECONTRÔLE FINAL DE LA PR — 14 décembre 2026, 08 h 37 HNE
+La tête courante de la PR brouillon #6 est `ccfb2fb7d31ad590956f9cd2fc07589865e4dfaa`. GitHub Actions [49299071839](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299071839) est SUCCESS sur ce SHA, avec 44 tests réussis et 0 échec. Les jobs `smoke` et `publish` sont SKIPPED sur pull_request. La base `main` reste `6cb8a997f0bef1f1d834361ca574d08aad4247a7`; PR #6 est DRAFT et non fusionnée. **Statut : CI-VALIDÉ SUR BRANCHE, NON LIVE.**
+
+## RÉGRESSION DE BRANCHE CORRIGÉE — 14 décembre 2026, 08 h 40 HNE
+Un commit documentaire avait été construit sur un arbre de base obsolète et avait réintroduit l'ancienne séparation de la liste de devises; la CI [49299308868](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299308868) l'a détecté (38/44). Correction réappliquée dans `7e79caab8ce0b6e9d184fbe76f211b2164450c6c`; la CI [49299495478](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299495478) SUCCESS sur ce SHA exact, 44/44 tests. Aucun changement sur `main`; smoke/publish sautés sur pull_request. La PR #6 reste DRAFT, NON LIVE.
