@@ -1,5 +1,7 @@
 # C5 — 25 décembre 2026 : entités HTML à l'import WooCommerce
 
+2026-12-25, lane C4 : les aria-label de explore/experience suivent maintenant la langue (PR fix/c4-aria-labels-20261225). Prochaine action : confirmer la CI smoke sur main après fusion. #4 (client hold) reste au propriétaire.
+
 - Base : `main` 433122c2b7fbd75e3b585817a8b9ff68fcaeb95f, aucune PR ouverte. Réclamation : note Drive « LANE C5 — CLAIM takatakca/LOCACTIF.CA ».
 - Défaut : `&amp;`, `&#8217;`, etc. restaient dans les noms, descriptions et catégories importés (affichés tels quels, le texte passant par `textContent`).
 - Correctif : `plainText` dans `site/catalog-utils.mjs` (balises retirées, puis un seul décodage). Test ajouté ; `npm run check` 45/45.

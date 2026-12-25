@@ -5,7 +5,7 @@ const $ = (selector) => document.querySelector(selector);
 const words = {
   fr: {
     title:"Découvrez ce qui vous fait vibrer.",description:"Activités, expériences, ateliers et découvertes locales. Les offres apparaissent uniquement lorsqu'elles sont publiées par une source vérifiée.",
-    skip:"Aller au contenu",home:"Accueil",explore:"Explorer",eyebrow:"La découverte commence ici",
+    skip:"Aller au contenu",navLabel:"Navigation principale",viewsLabel:"Filtrer les expériences",home:"Accueil",explore:"Explorer",eyebrow:"La découverte commence ici",
     searchLabel:"Rechercher une expérience",searchButton:"Rechercher ↗",searchPlaceholder:"Activité, mot-clé, lieu...",
     catalogKicker:"La sélection",results:"Toutes les expériences",all:"Tout voir",favorites:"Mes favoris",
     categoryLabel:"Catégorie",allCategories:"Toutes les catégories",sortLabel:"Trier par",sortSource:"Ordre du catalogue",sortName:"Nom A–Z",sortPriceAsc:"Prix croissant",sortPriceDesc:"Prix décroissant",mixedCurrencies:"Les prix sont regroupés par devise ; aucune conversion n’est effectuée.",clear:"Effacer les filtres",disclaimer:"Les réservations et les paiements ne sont pas effectués sur cette page. Les offres publiées renvoient vers leur système de réservation officiel. Les favoris sont conservés uniquement sur cet appareil.",
@@ -19,7 +19,7 @@ const words = {
   },
   en: {
     title:"Discover what moves you.",description:"Activities, experiences, workshops and local discoveries. Offers appear only when published by a verified source.",
-    skip:"Skip to content",home:"Home",explore:"Explore",eyebrow:"Discovery starts here",
+    skip:"Skip to content",navLabel:"Main navigation",viewsLabel:"Filter experiences",home:"Home",explore:"Explore",eyebrow:"Discovery starts here",
     searchLabel:"Search for an experience",searchButton:"Search ↗",searchPlaceholder:"Activity, keyword, location...",
     catalogKicker:"The selection",results:"All experiences",all:"Browse all",favorites:"My favorites",
     categoryLabel:"Category",allCategories:"All categories",sortLabel:"Sort by",sortSource:"Catalog order",sortName:"Name A–Z",sortPriceAsc:"Price: low to high",sortPriceDesc:"Price: high to low",mixedCurrencies:"Prices are grouped by currency; no conversion is performed.",clear:"Clear filters",disclaimer:"Bookings and payments are not made on this page. Published offers link to their official booking system. Favorites are stored only on this device.",
@@ -62,6 +62,7 @@ function setLocale(next) {
     if (typeof words[locale][node.dataset.i18n] === "string") node.textContent = words[locale][node.dataset.i18n];
   });
   document.querySelectorAll("[data-lang]").forEach((node) => node.setAttribute("aria-pressed", String(node.dataset.lang === locale)));
+  document.querySelectorAll("[data-i18n-label]").forEach((node) => node.setAttribute("aria-label", words[locale][node.dataset.i18nLabel]));
   searchInput.placeholder = words[locale].searchPlaceholder;
   $("[data-lang-group]").setAttribute("aria-label", locale === "fr" ? "Choix de langue" : "Language selection");
   render();
