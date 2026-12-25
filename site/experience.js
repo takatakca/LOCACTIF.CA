@@ -4,7 +4,7 @@ import { validateCatalog } from "./catalog-schema.mjs";
 const find = (selector) => document.querySelector(selector);
 const copy = {
   fr: {
-    skip:"Aller au contenu",home:"Accueil",catalog:"Explorer",back:"Retour aux expériences",
+    skip:"Aller au contenu",navLabel:"Navigation principale",home:"Accueil",catalog:"Explorer",back:"Retour aux expériences",
     eyebrow:"Expérience locale",priceLabel:"Tarif publié",booking:"Consulter l'offre originale",
     lastSync:"Dernier import des informations",notice:"Les prix et les disponibilités peuvent changer. Vérifiez les horaires, les conditions et la réservation sur le site de l'organisateur. Aucun paiement n'est traité ici.",
     footer:"Des expériences près de vous.",loadingTitle:"Chargement de l'expérience…",loadingMessage:"Consultation du catalogue.",
@@ -14,7 +14,7 @@ const copy = {
     descriptionUnknown:"Description à consulter sur le site source.",categoryUnknown:"Activité",title:"Expérience"
   },
   en: {
-    skip:"Skip to content",home:"Home",catalog:"Explore",back:"Back to experiences",
+    skip:"Skip to content",navLabel:"Main navigation",home:"Home",catalog:"Explore",back:"Back to experiences",
     eyebrow:"Local experience",priceLabel:"Published price",booking:"View original listing",
     lastSync:"Last information import",notice:"Prices and availability can change. Confirm schedules, terms and bookings on the organizer's site. No payment is processed here.",
     footer:"Experiences near you.",loadingTitle:"Loading experience…",loadingMessage:"Checking the catalog.",
@@ -90,6 +90,7 @@ function setLocale(lang) {
     if (typeof next === "string") element.textContent = next;
   });
   document.querySelectorAll("[data-lang]").forEach((button) => button.setAttribute("aria-pressed",String(button.dataset.lang === lang)));
+  document.querySelectorAll("[data-i18n-label]").forEach((element) => element.setAttribute("aria-label", w[element.dataset.i18nLabel]));
   find("[data-language-group]").setAttribute("aria-label",lang === "fr" ? "Choix de langue" : "Language selection");
   document.title = w.title + " — LOCACTIF";
   if (item) renderItem();
