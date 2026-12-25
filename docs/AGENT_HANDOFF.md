@@ -1,3 +1,15 @@
+# C5 — 25 décembre 2026 : entités HTML à l'import WooCommerce
+
+- Base : `main` 433122c2b7fbd75e3b585817a8b9ff68fcaeb95f, aucune PR ouverte. Réclamation : note Drive « LANE C5 — CLAIM takatakca/LOCACTIF.CA ».
+- Défaut : `&amp;`, `&#8217;`, etc. restaient dans les noms, descriptions et catégories importés (affichés tels quels, le texte passant par `textContent`).
+- Correctif : `plainText` dans `site/catalog-utils.mjs` (balises retirées, puis un seul décodage). Test ajouté ; `npm run check` 45/45.
+- Effet visible actuel : aucun, `site/catalog.json` est vide. Domaine `locactif.ca` (issue #4), DNS et `noindex` inchangés.
+- Suite : preuve du déploiement Vercel dans la PR (statut + SHA-256 des fichiers publics contre `main`).
+
+— signé : Claude Sonnet 5.6, lane C5 @ Claude cloud · 2026-12-25 16:12 EST
+
+---
+
 # Rotation handoff — 11 décembre 2026, 09 h 15 HNE
 
 **Projet retenu pour la rotation :** `takatakca/LOCACTIF.CA`. Le dépôt a été confirmé dans la liste des 95 dépôts accessibles du compte GitHub, public, non archivé, avec droits de lecture/écriture. Son nom ne fait pas partie de la liste d'exclusion de la rotation. Le dépôt `deli-aden-online` a également été écarté conformément à l'interdiction Délices d'Aden.

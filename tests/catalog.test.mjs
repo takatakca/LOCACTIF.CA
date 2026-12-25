@@ -154,3 +154,14 @@ test("rejects unknown ISO 4217 currencies consistently in import, schema and sor
   ];
   assert.deepEqual(sortCatalog(rows,"price-asc").map(x=>x.id),["1","2"]);
 });
+
+test("decodes WooCommerce HTML entities once, in names, descriptions and categories", () => {
+  const product = normalizeProduct({
+    id: 9, name: "Canot &amp; kayak &#8211; l&#8217;été", permalink: "https://locactif.ca/canot",
+    short_description: "<p>Départ&nbsp;: 9&#x20;h &hellip; &amp;lt;b&amp;gt; &inconnu; &#0; &#xD800;</p>",
+    categories: [{name:"Plein air &amp; nature"}, {name:"&nbsp;"}]
+  }, "https://locactif.ca");
+  assert.equal(product.name, "Canot & kayak \u2013 l\u2019été");
+  assert.equal(product.description, "Départ : 9 h \u2026 &lt;b&gt; &inconnu; &#0; &#xD800;");
+  assert.deepEqual(product.categories, ["Plein air & nature"]);
+});

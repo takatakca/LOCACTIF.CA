@@ -22,14 +22,37 @@ export function safeBookingUrl(input, trustedOrigins = []) {
   }
 }
 
+// WooCommerce's Store API returns text with HTML entities (&amp;, &#8217;).
+// The UI writes through textContent, so decode once here, after tags are removed.
+const HTML_ENTITIES = {
+  amp:"&", lt:"<", gt:">", quot:'"', apos:"'", nbsp:" ",
+  lsquo:"\u2018", rsquo:"\u2019", ldquo:"\u201c", rdquo:"\u201d", laquo:"\u00ab", raquo:"\u00bb",
+  ndash:"\u2013", mdash:"\u2014", hellip:"\u2026",
+  agrave:"\u00e0", acirc:"\u00e2", ccedil:"\u00e7", egrave:"\u00e8", eacute:"\u00e9", ecirc:"\u00ea",
+  icirc:"\u00ee", ocirc:"\u00f4", ugrave:"\u00f9", ucirc:"\u00fb", Eacute:"\u00c9"
+};
+
+export function decodeHtmlEntities(text) {
+  return String(text).replace(/&(#\d{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z]{2,8});/g, (match, body) => {
+    if (body[0] !== "#") return Object.hasOwn(HTML_ENTITIES, body) ? HTML_ENTITIES[body] : match;
+    const code = body[1] === "x" || body[1] === "X" ? parseInt(body.slice(2), 16) : Number(body.slice(1));
+    const valid = code >= 32 && code <= 0x10ffff && !(code >= 0x7f && code <= 0x9f) && !(code >= 0xd800 && code <= 0xdfff);
+    return valid ? String.fromCodePoint(code) : match;
+  });
+}
+
+export function plainText(value, tagReplacement = "") {
+  return decodeHtmlEntities(String(value).replace(/<[^>]*>/g, tagReplacement)).replace(/\s+/g, " ").trim();
+}
+
 export function normalizeProduct(product, trustedOrigin) {
   if (!product || typeof product !== "object") return null;
   const id = Number(product.id);
   const link = safeBookingUrl(product.permalink, [trustedOrigin]);
-  const name = typeof product.name === "string" ? product.name.replace(/<[^>]*>/g, "").trim().slice(0, 140) : "";
+  const name = typeof product.name === "string" ? plainText(product.name).slice(0, 140) : "";
   if (!Number.isSafeInteger(id) || id <= 0 || !link || !name) return null;
   const shortDescription = typeof product.short_description === "string"
-    ? product.short_description.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim().slice(0, 300)
+    ? plainText(product.short_description, " ").slice(0, 300)
     : "";
   const price = product.prices;
   const unit = Number(price?.currency_minor_unit ?? 2);
@@ -41,7 +64,7 @@ export function normalizeProduct(product, trustedOrigin) {
   const currency = isIso4217CurrencyCode(rawCurrency) ? rawCurrency : null;
   if (price && rawCurrency !== undefined && rawCurrency !== null && currency === null) return null;
   const categories = Array.isArray(product.categories)
-    ? [...new Set(product.categories.filter((c) => c && typeof c.name === "string").map((c) => c.name.replace(/<[^>]*>/g, "").trim().slice(0, 50)).filter(Boolean))].slice(0, 8)
+    ? [...new Set(product.categories.filter((c) => c && typeof c.name === "string").map((c) => plainText(c.name).slice(0, 50)).filter(Boolean))].slice(0, 8)
     : [];
   return {
     id: String(id),
