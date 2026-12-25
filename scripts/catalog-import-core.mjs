@@ -1,4 +1,4 @@
-import { normalizeProduct } from "../site/catalog-utils.mjs";
+import { normalizeProduct, plainText } from "../site/catalog-utils.mjs";
 import { validateCatalog } from "../site/catalog-schema.mjs";
 
 export function trustedStoreOrigin(value) {
@@ -57,7 +57,7 @@ export async function getStoreInventory({origin, fetchImpl, maxPages = 5}) {
         for (const c of product.categories) {
           const categoryId = Number(c?.id);
           if (Number.isSafeInteger(categoryId) && categoryId > 0 && typeof c.name === "string") {
-            categoryMap.set(categoryId, c.name.replace(/<[^>]*>/g, "").trim().slice(0, 50));
+            categoryMap.set(categoryId, plainText(c.name).slice(0, 50));
           }
         }
       }
