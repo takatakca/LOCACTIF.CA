@@ -152,3 +152,13 @@ test("smoke refuses an outdated error page even on the expected release", async 
   assert.match(result.stderr, /404\.html deployed bytes differ/);
   assert.doesNotMatch(result.stdout, /INTEGRITY passed/);
 });
+
+test("both build roots select the static directory and exclude the repository", async () => {
+  const root = new URL("../", import.meta.url);
+  const nested = new URL("./site/", root);
+  for (const baseDir of [root, nested]) {
+    const config = JSON.parse(await readFile(new URL("vercel.json", baseDir), "utf8"));
+    assert.equal(typeof config.outputDirectory, "string");
+    assert.equal(new URL(config.outputDirectory + "/", baseDir).href, nested.href);
+  }
+});
