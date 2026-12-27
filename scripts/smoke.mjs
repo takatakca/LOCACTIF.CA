@@ -1,6 +1,9 @@
 import { validateCatalog } from "./catalog-verify.mjs";
 import { verifyLiveFiles } from "./live-integrity.mjs";
 
+import { verifyRevision } from "./revision.mjs";
+import { execFileSync } from "node:child_process";
+
 const address = process.argv[2] || process.env.LOCACTIF_SMOKE_BASE_URL;
 if (!address) {
   console.error("Usage: node scripts/smoke.mjs https://locactif-ca.vercel.app");
@@ -40,7 +43,11 @@ function verifySecurityHeaders(path, headers) {
     if(!csp.includes(directive)) throw new Error(path + " missing CSP directive: "+directive);
   }
 }
+const expectedSha = process.env.GITHUB_SHA ??
+  execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+
 async function smoke() {
+  await verifyRevision(base.href, expectedSha);
   const homepage = await request("/");
   const securityHeaders = ["x-robots-tag","x-content-type-options","x-frame-options","referrer-policy","permissions-policy","content-security-policy"];
   const observed = Object.fromEntries(securityHeaders.map(key=>[key,homepage.headers.get(key)]));
@@ -76,6 +83,8 @@ async function smoke() {
     if (!asset.body.includes(token)) throw new Error(path + " content mismatch");
   }
   const verified = await verifyLiveFiles({baseUrl:base.href});
+  await verifyRevision(base.href, expectedSha);
+  console.log("Served revision verified before and after asset checks: " + expectedSha);
   console.log("LIVE SOURCE INTEGRITY passed for " + verified.length + " public files against the checked-out main commit");
   console.log("LIVE HTTP smoke checks passed for " + base.origin + " (catalog items: " + catalog.items.length + ")");
 }

@@ -2,10 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "framework": null,
+  "buildCommand": "node scripts/revision.mjs",
   "outputDirectory": "site",
   "cleanUrls": false,
   "trailingSlash": false,
   "headers": [
+    {
+      "source": "/revision.txt",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
