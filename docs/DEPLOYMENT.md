@@ -132,3 +132,11 @@ La mention antérieure d'en-têtes absents correspond à **l'état avant correct
 - Nouvel import sûr : `scripts/catalog-publish.mjs` et tests de restauration après erreur. Le catalogue est écrit atomiquement dans `site/catalog.json` ; l'ancien catalogue doit être présent, valide et protégé des écrasements dangereux.
 - Audit historique indépendant `38942774369` (source `f04ef4f`) : DNS `209.42.24.127`, NS `ns1`–`ns4.mysecurecloudhost.com`, Apache, 403 racine, 404 fichiers WordPress. Voir `docs/WORDPRESS_RECOVERY.md`.
 - Ne jamais assimiler le `health.json` statique à une preuve de fonctionnement du système WordPress ou TAKATAK.
+
+## Preuve de révision du site statique
+
+La construction Vercel écrit `/revision.txt` depuis `VERCEL_GIT_COMMIT_SHA` uniquement. La racine du projet peut être `site/` (commande autonome) ou le dépôt (sortie `site/`). Le marqueur contient exactement 40 caractères hexadécimaux minuscules, sans saut de ligne. Aucun SHA par défaut. Une révision absente ou invalide ou un fichier déjà présent bloque la construction. Ne jamais ajouter ce fichier à Git.
+
+Sur la branche principale, `npm run smoke` compare la révision servie à `GITHUB_SHA` avant et après la vérification des 18 fichiers publics. En local, utiliser une copie propre du commit attendu sans variable `GITHUB_SHA`. Vérifier que la branche principale pointe encore sur ce commit après le test. Une redirection, une révision différente ou un fichier divergent invalide la preuve. Si la prévisualisation ne produit pas le marqueur, vérifier le rattachement Git et la disponibilité des variables Git de construction avant de fusionner.
+
+Cette preuve vaut uniquement pour la cible testée. Le catalogue, la reprise WordPress et la suspension du domaine commercial restent des contrôles distincts. Conserver le blocage de l’indexation.

@@ -195,3 +195,9 @@ Aucun merge, déploiement, achat, paiement, email, envoi externe, reset, déconn
 - Correction réappliquée directement sur la branche via le commit `7e79caab8ce0b6e9d184fbe76f211b2164450c6c`; lecture de la source confirmant `.split(" ")`.
 - Revalidation fraîche [49299495478](https://github.com/takatakca/LOCACTIF.CA/actions/runs/49299495478) SUCCESS sur ce SHA exact; `validate` SUCCESS, 44 tests réussis / 0 échec. `smoke` et `publish` SKIPPED sur pull_request.
 - La PR #6 demeure DRAFT, non fusionnée; `main` demeure `6cb8a997f0bef1f1d834361ca574d08aad4247a7`. CI-VALIDÉ SUR BRANCHE, PAS LIVE.
+
+## 26 décembre 2026 · Suivi de la PR 8
+
+Le contrôle proposé exige la révision Git complète avant et après les 18 fichiers publics, y compris `404.html`. Pour la procédure et les deux racines de construction, voir `docs/DEPLOYMENT.md`. Confirmer la prévisualisation et les contrôles sur la tête exacte avant fusion, puis le SHA servi contre la branche principale après livraison. Aucune bascule commerciale. Conserver le catalogue et les règles d’indexation.
+
+Signé KLEAN · ChatGPT · Écran 4

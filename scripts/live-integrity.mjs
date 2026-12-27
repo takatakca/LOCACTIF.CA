@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 // This is a static site: compare deployed bytes against THIS checkout, not just
 // the presence of old routes. site/vercel.json is consumed by Vercel, not served.
 export const PUBLIC_FILES = Object.freeze([
-  "index.html", "explore.html", "experience.html", "404.css",
+  "index.html", "explore.html", "experience.html", "404.css", "404.html",
   "app.js", "translations.mjs", "explore.js", "experience.js",
   "catalog-utils.mjs", "catalog-schema.mjs",
   "styles.css", "explore.css", "experience.css",

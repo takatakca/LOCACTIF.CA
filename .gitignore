@@ -6,3 +6,4 @@ node_modules/
 Thumbs.db
 coverage/
 dist/
+/site/revision.txt
